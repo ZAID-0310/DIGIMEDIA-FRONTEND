@@ -11,7 +11,6 @@ import { useRef } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
 
-
 export default function DisenoDesarrolloWeb() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
@@ -19,8 +18,7 @@ export default function DisenoDesarrolloWeb() {
     {
       title: "DISEÑO Y DESARROLLO WEB",
       text: "Diseñamos y desarrollamos sitios web modernos, rápidos y seguros, enfocados en convertir visitantes en clientes.",
-      image:
-        "/servicios/desarrollo/diseno-desarrollo-web.webp",
+      image: "/servicios/desarrollo/diseno-desarrollo-web.webp",
       ruta: "/servicios/desing-desarrollo/",
       imageTitle: "Diseño y desarrollo web",
       imageAlt: "Personal de Digimedia colaborando en diseño y desarrollo web",
@@ -38,23 +36,18 @@ export default function DisenoDesarrolloWeb() {
     {
       title: "MARKETING Y GESTIÓN DIGITAL",
       text: "Conecta, impacta y haz crecer tu marca en el entorno digital.",
-      image:
-        "/servicios/marketing/marketing-y-gestion-digital-hero.webp",
+      image: "/servicios/marketing/marketing-y-gestion-digital-hero.webp",
       ruta: "/servicios/marketing-gestion/",
       imageTitle: "Marketing y gestión digital",
-      imageAlt:
-        "Imagen de MARKETING Y GESTIÓN DIGITAL",
+      imageAlt: "Imagen de MARKETING Y GESTIÓN DIGITAL",
     },
     {
       title: "BRANDING Y DISEÑO",
       text: "Desde una identidad visual memorable hasta mensajes que resuenan profundamente, hacemos que tu empresa sea tan única como inolvidable.",
-      image:
-        "/servicios/branding/branding-diseno-hero.webp",
+      image: "/servicios/branding/branding-diseno-hero.webp",
       ruta: "/servicios/branding-desing/",
-      imageTitle:
-        "Branding y diseño",
-      imageAlt:
-        "Imagen oficial del servicio de branding y diseño de una marca",
+      imageTitle: "Branding y diseño",
+      imageAlt: "Imagen oficial del servicio de branding y diseño de una marca",
     },
   ];
 
@@ -86,7 +79,7 @@ export default function DisenoDesarrolloWeb() {
       {/* HERO CON IMAGEN */}
       <section className="relative z-10 w-full h-[260px] sm:h-[340px] md:h-[420px] flex items-center justify-center overflow-hidden">
         <Image
-         src="/servicios/servicios-hero.png"
+          src="/servicios/servicios-hero.png"
           alt="Persona revisando los servicios de marketing digital de Digimedia en una computadora"
           title="Nuestros servicios"
           fill
@@ -95,7 +88,7 @@ export default function DisenoDesarrolloWeb() {
           className="object-cover object-[60%_center]"
         />
         <div className="absolute inset-0 bg-[#100043]/60" />
-                <h1 className="relative z-10 text-white font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wider text-center px-4 font-display drop-shadow-lg">
+        <h1 className="relative z-10 text-white font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wider text-center px-4 font-display drop-shadow-lg">
           NUESTROS SERVICIOS
         </h1>
       </section>
@@ -103,8 +96,6 @@ export default function DisenoDesarrolloWeb() {
       {/* NUESTROS SERVICIOS SECTION */}
       <div className="w-full max-w-[1280px] mx-auto px-6 relative z-10">
         <section className="pt-14">
-        
-
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -224,7 +215,6 @@ export default function DisenoDesarrolloWeb() {
               ))}
             </Swiper>
           </motion.div>
-
         </section>
 
         {/* CTA SECTION */}
@@ -241,8 +231,8 @@ export default function DisenoDesarrolloWeb() {
 
             <div className="relative z-10">
               <h2 className="text-white font-black text-2xl sm:text-3xl md:text-4xl uppercase tracking-wider mb-8 leading-tight font-display">
-                CONSOLIDA LA PRESENCIA <br className="hidden sm:inline" />{" "}
-                DE TU MARCA
+                CONSOLIDA LA PRESENCIA <br className="hidden sm:inline" /> DE TU
+                MARCA
               </h2>
               <Link href="/contactanos">
                 <button
@@ -281,8 +271,5 @@ export default function DisenoDesarrolloWeb() {
         }
       `}</style>
     </div>
-
   );
-
-
 }
