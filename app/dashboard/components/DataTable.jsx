@@ -282,7 +282,7 @@ export default function DataTable({
                   key={dataRow.id_empleado || `row-${index}`}
                   className={`${
                     esMismoUsuario
-                      ? "bg-[#caeafe] text-black hover:bg-[#111827] hover:text-white"
+                      ? "bg-[#caeafe] text-black hover:bg-white dark:hover:bg-[#111827] dark:hover:text-white"
                       : index % 2 === 0
                         ? "bg-white dark:bg-gray-900 hover:bg-neutral-200"
                         : "bg-gray-50 dark:bg-gray-700 hover:bg-neutral-200"
