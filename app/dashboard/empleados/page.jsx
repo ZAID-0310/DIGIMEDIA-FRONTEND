@@ -343,8 +343,8 @@ export default function Page() {
 
   return (
     <div className="container mx-auto px-4 py-6 overflow-x-auto max-w-7xl max-h-svh">
-      <Card className="border-none shadow-md">
-        <CardHeader className="bg-gradient-to-r from-[#8c52ff] to-[#7a45e6] text-white rounded-t-lg pb-6">
+      <Card className="overflow-hidden rounded-xl border-none shadow-md">
+        <CardHeader className="bg-gradient-to-r from-[#8c52ff] to-[#7a45e6] text-white pb-6">
           <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
             <div>
               <CardTitle className="text-2xl font-bold flex items-center gap-2">
@@ -379,7 +379,7 @@ export default function Page() {
                 <Input
                   type="text"
                   placeholder="Buscar empleado..."
-                  className="w-full border-[#374151] pl-9 pr-9 focus:border-[#8c52ff] focus:ring-1 focus:ring-[#8c52ff]"
+                  className="w-full border-[#e5e7eb] pl-9 pr-9 focus:border-1 focus:border-[#8c52ff] dark:border-[#374151] dark:focus:border-1 dark:focus:border-[#8c52ff]"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -404,7 +404,7 @@ export default function Page() {
                 className={`w-full sm:w-auto sm:shrink-0 ${
                   isLoading
                     ? "border-[#8c52ff] bg-[#8c52ff] text-white hover:bg-[#8c52ff] hover:text-white disabled:opacity-100"
-                    : "border-[#374151]"
+                    : "border-[#e5e7eb] dark:border-[#374151]"
                 }`}
               >
                 <RefreshCw
@@ -426,7 +426,7 @@ export default function Page() {
 
               {/* Select */}
               <Select value={selectedRole} onValueChange={setSelectedRole}>
-                <SelectTrigger className="w-full border-[#374151] bg-white dark:border-[#374151] dark:bg-gray-800 sm:w-[220px]">
+                <SelectTrigger className="w-full border-[#d1d5db] bg-white dark:border-[#374151] dark:bg-gray-800 sm:w-[220px]">
                   <SelectValue placeholder="Todos los roles" />
                 </SelectTrigger>
 
@@ -478,7 +478,7 @@ export default function Page() {
                       onDelete={onDelete}
                       onUpdate={onUpdate}
                       onShow={handleShow}
-                      tableBorderClassName="border-[#374151]"
+                      tableBorderClassName="border-[#f3f4f6] dark:border-[#374151]"
                     />
                   )}
                 </div>
