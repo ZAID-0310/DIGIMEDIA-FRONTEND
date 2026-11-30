@@ -25,13 +25,53 @@ export default function RootLayout({ children }) {
   const userData = getCookie("user")
     ? JSON.parse(getCookie("user"))
     : { name: "Usuario" };
-  const empleadoData = getCookie("empleado")
-    ? JSON.parse(getCookie("empleado"))
-    : null;
+
+  const [empleadoData, setEmpleadoData] = useState(() => {
+    const cookieEmp = getCookie("empleado");
+    if (cookieEmp) {
+      try {
+        return JSON.parse(cookieEmp);
+      } catch {}
+    }
+    return auth_service.getCurrentEmpleado?.() || null;
+  });
 
   const [displayName, setDisplayName] = useState(
     empleadoData?.nombre || userData?.name || "Usuario",
   );
+
+  // Sincroniza los datos del empleado (incluida imagen_perfil_url) al montar el layout
+  useEffect(() => {
+    let isMounted = true;
+    const syncProfile = async () => {
+      try {
+        const meData = await auth_service.me();
+        if (!isMounted || !meData || meData.error) return;
+        const currentEmp =
+          meData.empleado || auth_service.getCurrentEmpleado?.();
+        if (currentEmp) {
+          setEmpleadoData(currentEmp);
+          if (currentEmp.nombre) {
+            setDisplayName(currentEmp.nombre);
+          }
+        }
+      } catch (err) {
+        console.error("Error cargando avatar en layout:", err);
+      }
+    };
+    syncProfile();
+    return () => {
+      isMounted = false;
+    };
+  }, [pathname]);
+
+  const nombre =
+    empleadoData?.nombre || userData?.name?.split(" ")[0] || "No disponible";
+  const apellido =
+    empleadoData?.apellido ||
+    userData?.name?.split(" ").slice(1).join(" ") ||
+    "No disponible";
+
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   // Estado y lógica del Dark Mode
@@ -234,8 +274,22 @@ export default function RootLayout({ children }) {
               <div className="shrink-0 border-t border-gray-200 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-900/60 p-2 space-y-1">
                 {/* Info de usuario */}
                 <div className="flex items-center p-1.5 rounded-lg cursor-default hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
-                  <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/40 text-[#8c52ff] dark:text-[#a78bfa]">
-                    <PersonIcon className="!text-[20px]" />
+                  <div>
+                    {empleadoData?.imagen_perfil_url &&
+                    empleadoData?.imagen_perfil ? (
+                      <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/40 text-[#8c52ff] dark:text-[#a78bfa] overflow-hidden">
+                        <img
+                          src={empleadoData.imagen_perfil_url}
+                          alt={`${nombre} ${apellido}`}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/40 text-[#8c52ff] dark:text-[#a78bfa]">
+                        {nombre.charAt(0)}
+                        {apellido.charAt(0)}
+                      </div>
+                    )}
                   </div>
                   <div
                     className={`transition-all duration-300 overflow-hidden ${
