@@ -40,7 +40,11 @@ export default function Page() {
   const router = useRouter();
   const params = useParams();
   // /dashboard/empleados/[id] (ruta nueva); ?id_empleado= se mantiene por enlaces antiguos
-  const empleadoId = params?.id ?? searchParams.get("id_empleado");
+  // se la da al id un perfil propio como "detalle" para que no se confunda con un id de empleado real
+  const empleadoId =
+    params?.id && params.id !== "detalle"
+      ? params.id
+      : searchParams.get("id_empleado");
   const api_url = `${url}/api/empleados`;
 
   useEffect(() => {
