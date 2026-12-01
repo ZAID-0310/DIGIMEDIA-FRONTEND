@@ -64,9 +64,20 @@ export default function Page() {
   const [selectedRole, setSelectedRole] = useState("all");
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [error, setError] = useState(null);
+
+  const ID_SECRET = "FRONT_DIGIMEDIA_16_12_26";
+  const encodeEmployeeId = (id) => {
+    if (id == null) return "";
+
+    return btoa(`${ID_SECRET}_${id}`)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+  };
+
   const handleShow = async (id) => {
     try {
-      router.push(`/dashboard/empleados/${id}`);
+      router.push(`/dashboard/empleados/${encodeEmployeeId(id)}`);
     } catch (error) {
       Swal.fire({
         icon: "error",
