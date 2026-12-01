@@ -9,6 +9,7 @@ export function CampaignProgressMonitor() {
   const [activeCampaign, setActiveCampaign] = useState(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+  const [error, setError] = useState(null);
    const fetchActiveCampaign = async () => {
     let hasActive = false;
     try {

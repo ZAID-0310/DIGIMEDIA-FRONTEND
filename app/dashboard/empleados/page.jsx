@@ -415,7 +415,7 @@ export default function Page() {
             </div>
 
             {/* Filtro por rol */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50 dark:bg-[#6b3acb] p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50 dark:bg-[#8c52ff] p-3 rounded-lg border border-gray-100 dark:border-gray-800">
               {/* Icono + label */}
               <div className="flex items-center gap-2 shrink-0">
                 <Filter className="h-4 w-4 text-[#8c52ff] dark:text-white" />
