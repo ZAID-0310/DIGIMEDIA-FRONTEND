@@ -154,6 +154,11 @@ export default function DataTable({
                     >
                       {dataRow.rol}
                     </Badge>
+                    {dataRow.subtipo_admin?.description && (
+                      <div className="text-[11px] text-gray-500 dark:text-gray-400 capitalize">
+                        ({dataRow.subtipo_admin.description})
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -294,6 +299,11 @@ export default function DataTable({
                       className="text-center"
                     >
                       {dataRow[header]}
+                      {header === "rol" && dataRow.subtipo_admin?.description && (
+                        <div className="text-[11px] opacity-70 capitalize">
+                          ({dataRow.subtipo_admin.description})
+                        </div>
+                      )}
                     </TableCell>
                   ))}
                   <TableCell className="text-center">
