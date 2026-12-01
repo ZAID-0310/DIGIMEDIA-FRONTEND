@@ -168,7 +168,7 @@ export default function Testimonials() {
   if (testimonialsData.length === 0) return null; // no renderiza nada si no hay testimonios de bd ni del fallbackk
 
   return (
-    <section className="w-full relative pt-20 pb-8 md:pb-20 px-4 md:px-12 overflow-hidden">
+    <section className="w-full relative pt-20 max-sm:pb-8 px-4 md:px-12 overflow-visible">
       {/* Background decorations para mantener consistencia con Servicios */}
       <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#ffb800]/10 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#b525fe]/10 blur-[120px] pointer-events-none" />
