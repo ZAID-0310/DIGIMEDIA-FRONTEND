@@ -78,7 +78,7 @@ export default function Page() {
   const handleShow = async (id) => {
     try {
       // Al momento de desplegar en produccion  solo existira /empleados/detalle/, el id va por query
-      router.push(`/dashboard/empleados/detalle/?id_empleado=${id}`);
+      router.push(`/dashboard/empleados/detalle/?id_empleado=${encodeEmployeeId(id)}`);
     } catch (error) {
       Swal.fire({
         icon: "error",

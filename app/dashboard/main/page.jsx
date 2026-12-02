@@ -67,10 +67,11 @@ export default function Page() {
   const params = useParams();
   // /dashboard/empleados/[id] (ruta nueva); ?id_empleado= se mantiene por enlaces antiguos
   // se la da al id un perfil propio como "detalle" para que no se confunda con un id de empleado real
-  const empleadoId =
+  const rawId =
     params?.id && params.id !== "detalle"
       ? params.id
       : searchParams.get("id_empleado");
+  const empleadoId = decodeEmployeeId(rawId);
   const api_url = `${url}/api/empleados`;
 
   useEffect(() => {
