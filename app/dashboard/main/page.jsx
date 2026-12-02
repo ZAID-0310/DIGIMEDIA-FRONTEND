@@ -26,6 +26,32 @@ import { Separator } from "@/components/ui/separator";
 import auth_service from "../users/services/auth.service";
 
 import url from "@/api/url";
+
+
+const ID_SECRET = "FRONT_DIGIMEDIA_16_12_26";
+
+// Decodificar ID recibido desde la URL
+const decodeEmployeeId = (value) => {
+  if (!value) return null;
+
+  try {
+    const base64 = value
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const decoded = atob(base64);
+    const prefix = `${ID_SECRET}_`;
+
+    if (!decoded.startsWith(prefix)) return null;
+
+    const id = decoded.slice(prefix.length);
+
+    return /^\d+$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+};
+
 export default function Page() {
   const [userData, setUserData] = useState(null);
   const [empleadoData, setEmpleadoData] = useState(null);
@@ -40,7 +66,12 @@ export default function Page() {
   const router = useRouter();
   const params = useParams();
   // /dashboard/empleados/[id] (ruta nueva); ?id_empleado= se mantiene por enlaces antiguos
-  const empleadoId = params?.id ?? searchParams.get("id_empleado");
+  // se la da al id un perfil propio como "detalle" para que no se confunda con un id de empleado real
+  const rawId =
+    params?.id && params.id !== "detalle"
+      ? params.id
+      : searchParams.get("id_empleado");
+  const empleadoId = decodeEmployeeId(rawId);
   const api_url = `${url}/api/empleados`;
 
   useEffect(() => {
