@@ -262,7 +262,7 @@ function EditionLayoutInner({ children }) {
       {/* Botón hamburguesa flotante: ahora visible hasta pantallas xl (< 1280px) */}
       <button
         onClick={() => setSidebarOpen(true)}
-        className="xl:hidden fixed top-20 left-4 z-40 flex items-center justify-center h-10 w-10 rounded-lg bg-slate-800 text-white shadow-lg hover:bg-slate-700 transition-colors"
+        className="xl:hidden fixed top-20 left-4 z-40 flex items-center justify-center h-10 w-10 rounded-lg bg-[rgb(107_58_203)] text-white shadow-lg hover:bg-[#5b2fb3] transition-colors"
         aria-label="Abrir menú de edición"
       >
         <Menu className="h-5 w-5" />
@@ -279,14 +279,14 @@ function EditionLayoutInner({ children }) {
       <div className="flex flex-1">
         {/* Sidebar: se oculta por defecto y solo se fija en pantallas xl+ */}
         <div
-          className={`w-64 bg-gradient-to-b from-slate-800 to-slate-900 text-white fixed top-0 left-0 h-full pt-20 shadow-xl z-50
+          className={`w-64 bg-[rgb(107_58_203)] text-white fixed top-0 left-0 h-full pt-20 shadow-xl z-50
             transition-transform duration-300 ease-in-out
             ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} xl:translate-x-0`}
         >
-          <div className="px-6 py-4 border-b border-slate-700/50">
+          <div className="px-6 py-4 border-b border-white/20">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-emerald-500"></div>
+                <div className="h-2 w-2 rounded-full bg-emerald-400"></div>
 
                 <h1 className="text-lg tracking-wide font-extrabold">
                   MODO EDICIÓN
@@ -298,7 +298,7 @@ function EditionLayoutInner({ children }) {
               {/* Botón X de cierre en el sidebar */}
               <button
                 onClick={() => setSidebarOpen(false)}
-                className="xl:hidden flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-700/50 transition-colors"
+                className="xl:hidden flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/15 transition-colors"
                 aria-label="Cerrar menú"
               >
                 <X className="h-5 w-5" />
@@ -307,10 +307,10 @@ function EditionLayoutInner({ children }) {
           </div>
 
           <div className="p-6 overflow-y-auto h-[calc(100%-80px)]">
-            <h2 className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-4 flex items-center">
-              <span className="h-px flex-grow bg-slate-700 mr-2"></span>
+            <h2 className="text-xs font-medium uppercase tracking-wider text-white/75 mb-4 flex items-center">
+              <span className="h-px flex-grow bg-white/20 mr-2"></span>
               Estructura
-              <span className="h-px flex-grow bg-slate-700 ml-2"></span>
+              <span className="h-px flex-grow bg-white/20 ml-2"></span>
             </h2>
 
             <div className="space-y-3 w-full mb-auto">
@@ -319,13 +319,13 @@ function EditionLayoutInner({ children }) {
                 className={`section group w-full py-3 px-4 rounded-lg text-sm font-medium transition-all duration-150 flex items-center disabled:cursor-not-allowed disabled:opacity-50
                   ${
                     isSectionActive("header")
-                      ? "bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-lg border-l-4 border-emerald-500"
-                      : "bg-slate-800/30 hover:bg-slate-700/50 hover:translate-x-1"
+                      ? "bg-white/25 text-white shadow-lg border-l-4 border-emerald-400"
+                      : "bg-white/10 hover:bg-white/20 hover:translate-x-1"
                   }`}
                 onClick={() => handleSectionClick("header")}
               >
                 <Layout
-                  className={`mr-3 h-4 w-4 ${isSectionActive("header") ? "text-emerald-400" : "text-slate-400 group-hover:text-white"}`}
+                  className={`mr-3 h-4 w-4 ${isSectionActive("header") ? "text-emerald-300" : "text-white/75 group-hover:text-white"}`}
                 />
                 Header
               </button>
@@ -335,13 +335,13 @@ function EditionLayoutInner({ children }) {
                 className={`section group w-full py-3 px-4 rounded-lg text-sm font-medium transition-all duration-150 flex items-center disabled:cursor-not-allowed disabled:opacity-50
                   ${
                     isSectionActive("body")
-                      ? "bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-lg border-l-4 border-emerald-500"
-                      : "bg-slate-800/30 hover:bg-slate-700/50 hover:translate-x-1"
+                      ? "bg-white/25 text-white shadow-lg border-l-4 border-emerald-400"
+                      : "bg-white/10 hover:bg-white/20 hover:translate-x-1"
                   }`}
                 onClick={() => handleSectionClick("body")}
               >
                 <Layout
-                  className={`mr-3 h-4 w-4 ${isSectionActive("body") ? "text-emerald-400" : "text-slate-400 group-hover:text-white"}`}
+                  className={`mr-3 h-4 w-4 ${isSectionActive("body") ? "text-emerald-300" : "text-white/75 group-hover:text-white"}`}
                 />
                 Body
               </button>
@@ -351,22 +351,22 @@ function EditionLayoutInner({ children }) {
                 className={`section group w-full py-3 px-4 rounded-lg text-sm font-medium transition-all duration-150 flex items-center disabled:cursor-not-allowed disabled:opacity-50
                   ${
                     isSectionActive("footer")
-                      ? "bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-lg border-l-4 border-emerald-500"
-                      : "bg-slate-800/30 hover:bg-slate-700/50 hover:translate-x-1"
+                      ? "bg-white/25 text-white shadow-lg border-l-4 border-emerald-400"
+                      : "bg-white/10 hover:bg-white/20 hover:translate-x-1"
                   }`}
                 onClick={() => handleSectionClick("footer")}
               >
                 <FooterIcon
-                  className={`mr-3 h-4 w-4 ${isSectionActive("footer") ? "text-emerald-400" : "text-slate-400 group-hover:text-white"}`}
+                  className={`mr-3 h-4 w-4 ${isSectionActive("footer") ? "text-emerald-300" : "text-white/75 group-hover:text-white"}`}
                 />
                 Footer
               </button>
             </div>
 
-            <h2 className="text-xs mt-3 font-medium uppercase tracking-wider text-slate-400 mb-4 flex items-center">
-              <span className="h-px flex-grow bg-slate-700 mr-2"></span>
+            <h2 className="text-xs mt-3 font-medium uppercase tracking-wider text-white/75 mb-4 flex items-center">
+              <span className="h-px flex-grow bg-white/20 mr-2"></span>
               OPCIONES
-              <span className="h-px flex-grow bg-slate-700 ml-2"></span>
+              <span className="h-px flex-grow bg-white/20 ml-2"></span>
             </h2>
 
             <Link
@@ -375,12 +375,12 @@ function EditionLayoutInner({ children }) {
               aria-current={isHomeActive ? "page" : undefined}
               className={`group w-full py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center ${
                 isHomeActive
-                  ? "bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-lg border-l-4 border-emerald-500"
-                  : "bg-slate-800/30 hover:bg-slate-700/50 hover:translate-x-1"
+                  ? "bg-white/25 text-white shadow-lg border-l-4 border-emerald-400"
+                  : "bg-white/10 hover:bg-white/20 hover:translate-x-1"
               }`}
             >
               <House
-                className={`mr-3 h-4 w-4 ${isHomeActive ? "text-emerald-400" : "text-slate-400 group-hover:text-white"}`}
+                className={`mr-3 h-4 w-4 ${isHomeActive ? "text-emerald-300" : "text-white/75 group-hover:text-white"}`}
               />
               Inicio
             </Link>
@@ -388,23 +388,23 @@ function EditionLayoutInner({ children }) {
             <Link
               href={templatesHref}
               aria-current={isTemplatesActive ? "page" : undefined}
-              className={`group w-full py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center ${
+              className={`group w-full py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center mt-3 ${
                 isTemplatesActive
-                  ? "bg-gradient-to-r from-slate-700 to-slate-800 text-white shadow-lg border-l-4 border-emerald-500"
-                  : "bg-slate-800/30 hover:bg-slate-700/50 hover:translate-x-1"
+                  ? "bg-white/25 text-white shadow-lg border-l-4 border-emerald-400"
+                  : "bg-white/10 hover:bg-white/20 hover:translate-x-1"
               }`}
             >
               <BookTemplate
-                className={`mr-3 h-4 w-4 ${isTemplatesActive ? "text-emerald-400" : "text-slate-400 group-hover:text-white"}`}
+                className={`mr-3 h-4 w-4 ${isTemplatesActive ? "text-emerald-300" : "text-white/75 group-hover:text-white"}`}
               />
               Plantillas
             </Link>
 
-            <div className="mt-6 pt-6 border-t border-slate-700/50">
-              <h2 className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-4 flex items-center">
-                <span className="h-px flex-grow bg-slate-700 mr-2"></span>
+            <div className="mt-6 pt-6 border-t border-white/20">
+              <h2 className="text-xs font-medium uppercase tracking-wider text-white/75 mb-4 flex items-center">
+                <span className="h-px flex-grow bg-white/20 mr-2"></span>
                 ACCIONES
-                <span className="h-px flex-grow bg-slate-700 ml-2"></span>
+                <span className="h-px flex-grow bg-white/20 ml-2"></span>
               </h2>
               <div id="sidebar-action-portal" className="space-y-3"></div>
             </div>
