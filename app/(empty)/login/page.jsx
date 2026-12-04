@@ -511,7 +511,7 @@ export default function LoginPage() {
                 onSuccess={(token) => setCaptchaToken(token)}
                 onError={() => setCaptchaToken(null)}
                 onExpire={() => setCaptchaToken(null)}
-                options={{ theme: "auto" }}
+                options={{ theme: isDarkMode ? "dark" : "light" }}
               />
             </div>
 

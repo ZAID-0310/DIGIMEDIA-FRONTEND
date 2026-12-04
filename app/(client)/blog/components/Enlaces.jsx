@@ -179,56 +179,50 @@ function EnlacesForm() {
                     </article>
                   ))}
                 </div>
-
                 {totalPages > 1 && (
-                  <div className="flex justify-center items-center gap-1 mt-8 mb-12">
+                  <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mt-10 mb-12">
                     <button
                       type="button"
                       onClick={(e) => handlePageChange(e, currentPage - 1)}
                       disabled={currentPage <= 1}
-                      className={`w-7 h-7 flex items-center justify-center rounded-[6px] border text-sm ${
+                      className={`w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center rounded-[8px] border transition-colors ${
                         currentPage <= 1
-                                   ? "bg-[#250554] text-[#7252a7] border-[#250554]"
-            : "bg-[#410C89] text-[#FFB800] border-[#410C89] hover:bg-[#5b17bd]"
-
+                          ? "bg-[#250554] text-[#7252a7] border-[#250554] cursor-not-allowed"
+                          : "bg-[#410C89] text-[#FFB800] border-[#410C89] hover:bg-[#5b17bd]"
                       }`}
                       aria-label="Página anterior"
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
                     </button>
 
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                      (page) => (
-                        <button
-                          type="button"
-                          key={page}
-                          onClick={(e) => handlePageChange(e, page)}
-                          className={`w-7 h-7 text-[12px] rounded-[6px] border ${
-                            currentPage === page
-                                       ? "bg-[#100043] border-[#FFB800] text-[#FFB800] font-bold"
-          : "bg-[#410C89] border-[#410C89] text-[#FFB800] hover:bg-[#5b17bd]"
-
-                          }`}
-                          aria-label={`Página ${page}`}
-                        >
-                          {page}
-                        </button>
-                      ),
-                    )}
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                      <button
+                        type="button"
+                        key={page}
+                        onClick={(e) => handlePageChange(e, page)}
+                        className={`w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 text-[15px] sm:text-[17px] md:text-[18px] rounded-[8px] border transition-colors ${
+                          currentPage === page
+                            ? "bg-[#100043] border-[#FFB800] text-[#FFB800] font-bold"
+                            : "bg-[#410C89] border-[#410C89] text-[#FFB800] hover:bg-[#5b17bd]"
+                        }`}
+                        aria-label={`Página ${page}`}
+                      >
+                        {page}
+                      </button>
+                    ))}
 
                     <button
                       type="button"
                       onClick={(e) => handlePageChange(e, currentPage + 1)}
                       disabled={currentPage >= totalPages}
-                      className={`w-7 h-7 flex items-center justify-center rounded-[6px] border text-sm ${
+                      className={`w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center rounded-[8px] border transition-colors ${
                         currentPage >= totalPages
-                                    ? "bg-[#250554] text-[#7252a7] border-[#250554]"
-            : "bg-[#410C89] text-[#FFB800] border-[#410C89] hover:bg-[#5b17bd]"
-
+                          ? "bg-[#250554] text-[#7252a7] border-[#250554] cursor-not-allowed"
+                          : "bg-[#410C89] text-[#FFB800] border-[#410C89] hover:bg-[#5b17bd]"
                       }`}
                       aria-label="Página siguiente"
                     >
-                      <ChevronRight className="w-4 h-4" />
+                      <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                     </button>
                   </div>
                 )}
