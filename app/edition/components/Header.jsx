@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 
 export default function Header({ onNavigate }) {
   return (
-    <header className="flex items-center justify-between bg-slate-800 text-white px-6 max-[359px]:px-3 py-3 h-16 fixed w-full z-10">
+    <header className="flex items-center justify-between bg-[rgb(107_58_203)] text-white px-6 max-[359px]:px-3 py-3 h-16 fixed w-full z-10">
       <div className="flex items-center pl-2 max-[359px]:pl-0 lg:ml-56">
         <Link href="/" className="flex items-center">
           {/* Logo completo (isotipo + texto) - tablet y desktop */}
