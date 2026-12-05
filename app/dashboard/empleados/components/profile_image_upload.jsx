@@ -1,7 +1,7 @@
 "use client";
 
 import { CldUploadWidget } from "next-cloudinary";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Loader2, Camera } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { getCookie } from "cookies-next";
@@ -10,6 +10,7 @@ import url from "@/api/url";
 
 export default function ProfileImageUpload({ empleadoId, onImageUpload }) {
   const [uploading, setUploading] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(document.documentElement.classList.contains("dark"));
 
   const generateSignature = useCallback(async (callback, paramsToSign) => {
     try {
@@ -43,7 +44,7 @@ export default function ProfileImageUpload({ empleadoId, onImageUpload }) {
     }
   }, [empleadoId]);
 
-  const handleUploadSuccess = async (result) => {
+    const handleUploadSuccess = async (result) => {
     if (!empleadoId) {
       Swal.fire({
         icon: "error",
@@ -137,19 +138,19 @@ export default function ProfileImageUpload({ empleadoId, onImageUpload }) {
         sources: ["local", "camera"],
         styles: {
           palette: {
-            window: "#FFFFFF",
-            windowBorder: "#8c52ff",
+            window: isDarkMode ? "#1e293b" : "#FFFFFF",
+            windowBorder: isDarkMode ? "#475569" : "#8c52ff",
             tabIcon: "#8c52ff",
-            menuIcons: "#8c52ff",
-            textDark: "#000000",
+            menuIcons: isDarkMode ? "#cbd5e1" : "#8c52ff",
+            textDark: isDarkMode ? "#f8fafc" : "#000000",
             textLight: "#FFFFFF",
             link: "#8c52ff",
             action: "#8c52ff",
-            inactiveTabIcon: "#555555",
+            inactiveTabIcon: isDarkMode ? "#94a3b8" : "#555555",
             error: "#F44235",
             inProgress: "#8c52ff",
             complete: "#20B832",
-            sourceBg: "#F5F5F5"
+            sourceBg: isDarkMode ? "#0f172a" : "#F5F5F5"
           }
         }
       }}
