@@ -54,3 +54,6 @@ next-env.d.ts
 .DS_Store
 .claude/
 
+# entorno local
+.env.local
+
