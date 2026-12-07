@@ -11,6 +11,8 @@ import {
 } from "@heroicons/react/24/solid";
 
 const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+const MIN_NOMBRE = 3;
+const MIN_TEXTO = 11;
 
 export default function modal_testimonio({
   isVisible,
@@ -156,14 +158,26 @@ export default function modal_testimonio({
     return updateResponse.data;
   }
 
-  function createTestimonio() {
-    if (formData.nombre.length <= 2)
-      return setError({
+  // Valida nombre y texto (se usa al crear y al editar). Devuelve true si es válido
+  function validarFormulario() {
+    if (formData.nombre.trim().length < MIN_NOMBRE) {
+      setError({
         status: true,
-        message: "Ingresar correctamente el nombre",
+        message: `El nombre debe tener al menos ${MIN_NOMBRE} caracteres`,
       });
-    if (formData.texto.length <= 10)
-      return setError({ status: true, message: "El testimonio es muy corto" });
+      return false;
+    }
+    if (formData.texto.trim().length < MIN_TEXTO) {
+      setError({
+        status: true,
+        message: `El testimonio es muy corto: mínimo ${MIN_TEXTO} caracteres`,
+      });
+      return false;
+    }
+    return true;
+  }
+
+  function createTestimonio() {
 
     const form = {
       nombre: formData.nombre,
@@ -301,6 +315,7 @@ export default function modal_testimonio({
   }
 
   function guardarTestimonio() {
+    if (!validarFormulario()) return;
     if (!data) {
       createTestimonio();
     } else {
@@ -405,6 +420,12 @@ export default function modal_testimonio({
                 className="w-full rounded-xl border border-gray-300 dark:border-gray-700 dark:bg-gray-800 px-4 py-3 outline-none focus:ring-2 focus:ring-[#8c52ff]"
                 placeholder="Escriba el testimonio del cliente"
               />
+              <p
+                className={`text-xs ${formData.texto.trim().length >= MIN_TEXTO ? "text-green-600" : "text-gray-500 dark:text-gray-400"}`}
+              >
+                Mínimo {MIN_TEXTO} caracteres ({formData.texto.trim().length}/
+                {MIN_TEXTO})
+              </p>
             </fieldset>
 
             <fieldset className="flex flex-col gap-2">
