@@ -180,6 +180,66 @@
   }
 }
 
+/* Tablets / laptops pequeños: evita que el menú se desnivele o se parta en dos líneas */
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+  .contenidoHeader {
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  .logoHeader {
+    flex-shrink: 0;
+  }
+
+  .logoHeader img {
+    width: 150px;
+    height: auto;
+  }
+
+  .seccionesHeader {
+    gap: 6px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .menuHorizontal {
+    flex-wrap: nowrap;
+    gap: 0 !important;
+  }
+
+  .menuHorizontal li {
+    flex-shrink: 0;
+  }
+
+  .menuHorizontal a,
+  .menuHorizontal p {
+    font-size: 16px;
+    padding: 8px 10px !important;
+    white-space: nowrap;
+    height: auto;
+    line-height: 1.2;
+  }
+
+  .menuHorizontal li.active > a,
+  .menuHorizontal li.active > p {
+    padding: 8px 10px !important;
+    border-bottom: none;
+  }
+
+  .menuVertical {
+    min-width: 220px !important;
+  }
+
+  .menuVertical a {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .userButton {
+    margin-right: 6px !important;
+  }
+}
+
 .menucheckbox {
   display: none;
 }
