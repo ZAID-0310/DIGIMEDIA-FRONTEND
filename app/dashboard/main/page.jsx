@@ -24,6 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import auth_service from "../users/services/auth.service";
+import { useAuth } from "@/app/context/AuthContext";
 
 import url from "@/api/url";
 
@@ -61,6 +62,7 @@ export default function Page() {
   const [showPasswordModal, setShowPasswordModal] = useState(false);
 
   const [imageUrl, setImageUrl] = useState(null);
+  const { updateEmpleado } = useAuth();
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -151,6 +153,14 @@ export default function Page() {
   const handleUpdateSuccess = (updatedData) => {
     setEmpleadoData(updatedData);
     setImageUrl(updatedData.imagen_perfil_url);
+    if (!empleadoId) {
+      updateEmpleado?.({
+        nombre: updatedData.nombre,
+        apellido: updatedData.apellido,
+        imagen_perfil: updatedData.imagen_perfil,
+        imagen_perfil_url: updatedData.imagen_perfil_url,
+      });
+    }
   };
 
   const handleDeleteProfileImage = async () => {
@@ -189,6 +199,9 @@ export default function Page() {
         imagen_perfil: null,
         imagen_perfil_url: null,
       }));
+      if (!empleadoId) {
+        updateEmpleado?.({ imagen_perfil: null, imagen_perfil_url: null });
+      }
 
       Swal.fire({
         icon: "success",
@@ -322,6 +335,10 @@ export default function Page() {
                             imagen_perfil: publicId,
                             imagen_perfil_url: url,
                           }));
+                          updateEmpleado?.({
+                            imagen_perfil: publicId,
+                            imagen_perfil_url: url,
+                          });
                         }}
                       />
                     </div>

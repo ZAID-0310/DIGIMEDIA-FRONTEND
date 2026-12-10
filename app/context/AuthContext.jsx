@@ -13,6 +13,7 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
+  const [empleado, setEmpleado] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
@@ -39,6 +40,7 @@ export const AuthProvider = ({ children }) => {
             ...res.user,
             permisos: res.permisos || [],
           });
+          setEmpleado(res.empleado || null);
 
           // El rol y permisos ahora se manejan en memoria dentro de auth_service
           // que fue llamado por auth_service.me() arriba.
@@ -88,6 +90,7 @@ export const AuthProvider = ({ children }) => {
         ...userData.user,
         permisos: userData.permisos || [],
       });
+      setEmpleado(userData.empleado || null);
 
       setCookie("user", JSON.stringify(userData.user), {
         maxAge: 300 * 60,
@@ -119,9 +122,14 @@ export const AuthProvider = ({ children }) => {
       auth_service.clearAuthCookies();
       setIsAuthenticated(false);
       setUser(null);
+      setEmpleado(null);
       setTimeout(() => router.replace("/login/"), 300);
     }
   };
+
+  // Permite actualizar datos del empleado (ej. imagen de perfil) sin recargar
+  const updateEmpleado = (changes) =>
+    setEmpleado((prev) => (prev ? { ...prev, ...changes } : prev));
 
   // Normaliza permisos -> elimina tildes, pone minúsculas y cambia espacios por guiones
   const normalize = (str) =>
@@ -157,7 +165,17 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ isAuthenticated, user, login, logout, hasPermission, hasRole, isLoading }}
+      value={{
+        isAuthenticated,
+        user,
+        empleado,
+        updateEmpleado,
+        login,
+        logout,
+        hasPermission,
+        hasRole,
+        isLoading,
+      }}
     >
       {children}
     </AuthContext.Provider>
