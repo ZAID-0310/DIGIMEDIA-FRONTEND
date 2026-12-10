@@ -24,7 +24,17 @@ export default function Header2() {
   });
   const [touchedItem, setTouchedItem] = useState(null);
   const menuRef = useRef(null);
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, logout, empleado, user } = useAuth();
+  const [avatarError, setAvatarError] = useState(false);
+  const avatarUrl = empleado?.imagen_perfil_url;
+  const avatarAlt =
+    [empleado?.nombre, empleado?.apellido].filter(Boolean).join(" ") ||
+    user?.name ||
+    "Perfil de usuario";
+
+  useEffect(() => {
+    setAvatarError(false);
+  }, [avatarUrl]);
   //estados de submenu para calcular el espaciado
   const [submenuAlign, setSubmenuAlign] = useState({});
   const submenuRefs = useRef({});
@@ -364,9 +374,20 @@ export default function Header2() {
           {isAuthenticated && (
             <Link
               href="/dashboard/main"
-              className={`${styles.userButton} text-white hover:text-[#ffb800] mr-4`}
+              className={`${styles.userButton} text-white hover:text-[#ffb800] mr-4 overflow-hidden`}
+              aria-label="Ir a mi perfil"
             >
-              <UserRound size={20} strokeWidth={2.5} />
+              {avatarUrl && !avatarError ? (
+                <img
+                  src={avatarUrl}
+                  alt={avatarAlt}
+                  className="w-full h-full object-cover rounded-full"
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarError(true)}
+                />
+              ) : (
+                <UserRound size={20} strokeWidth={2.5} />
+              )}
             </Link>
           )}
 
