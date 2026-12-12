@@ -50,12 +50,12 @@ export default function Page() {
       <div className="max-w-5xl mx-auto">
         <div className= "mb-3">
           <button
-  className="group flex w-fit items-center gap-2 rounded-full bg-[#8c52ff] px-5 py-2 text-sm text-white shadow-sm transition-all duration-300 hover:bg-[#7b45e0]"
-  onClick={() => router.push("/dashboard/modales/")}
->
-  <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
-  Volver a la lista
-</button>
+            className="group flex w-fit items-center gap-2 rounded-full bg-[#8c52ff] px-5 py-2 text-sm text-white shadow-sm transition-all duration-300 hover:bg-[#7b45e0]"
+            onClick={() => router.push("/dashboard/modales/")}
+          >
+            <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
+            Volver a la lista
+          </button>
         </div>
         <div className="bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden w-full">
           <div className="bg-gradient-to-r from-[#8c52ff] to-[#5e17eb] p-8 text-white relative overflow-hidden">

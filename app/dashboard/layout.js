@@ -333,13 +333,8 @@ export default function RootLayout({ children }) {
 
                 {/* Selector Dark Mode */}
                 <div
-                  className={`pt-1.5 pb-1 px-1 border-t border-gray-200/70 dark:border-gray-700/60 flex items-center ${isSidebarOpen ? "justify-between px-2" : "justify-center"}`}
+                  className={`pt-1.5 pb-1 px-1 border-t border-gray-200/70 dark:border-gray-700/60 flex items-center ${isSidebarOpen ? "justify-start gap-2" : "justify-center"}`}
                 >
-                  {isSidebarOpen && (
-                    <span className="text-xs font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">
-                      Dark Mode
-                    </span>
-                  )}
                   <div className="flex items-center">
                     <label className="relative inline-block w-[46px] h-[24px]">
                       <input
@@ -358,6 +353,11 @@ export default function RootLayout({ children }) {
                       </span>
                     </label>
                   </div>
+                  {isSidebarOpen && (
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                      Dark Mode
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
