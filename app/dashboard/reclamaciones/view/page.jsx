@@ -54,11 +54,11 @@ export default function Page() {
             No se pudo cargar la información de la reclamación
           </p>
           <button
-            className="bg-[#8c52ff] text-white px-4 py-2 rounded-lg hover:bg-[#7b45e0] transition duration-300 flex items-center justify-center w-full"
+            className="group flex w-fit items-center gap-2 rounded-full bg-[#8c52ff] px-5 py-2 text-sm text-white shadow-sm transition-all duration-300 hover:bg-[#7b45e0]"
             onClick={() => router.push("/dashboard/reclamaciones/")}
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Volver a la lista
+            <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
+            Volver a la listag
           </button>
         </div>
       </div>
@@ -84,10 +84,10 @@ export default function Page() {
       <div className="max-w-6xl mx-auto">
         <div className="mb-3">
           <button
-            className="flex items-center px-3 py-1.5 rounded-xl text-sm shadow-sm transition-all duration-300 bg-white text-gray-700 hover:bg-gray-100 hover:shadow-md hover:-translate-y-0.5 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 dark:hover:text-white dark:border dark:border-gray-700"
+              className="group flex w-fit items-center gap-2 rounded-full bg-[#8c52ff] px-5 py-2 text-sm text-white shadow-sm transition-all duration-300 hover:bg-[#7b45e0]"
             onClick={() => router.push("/dashboard/reclamaciones/")}
           >
-            <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
+            <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
             Volver a la lista
           </button>
         </div>
