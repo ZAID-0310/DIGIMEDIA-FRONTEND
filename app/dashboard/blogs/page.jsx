@@ -141,12 +141,8 @@ export default function Page() {
 
       if (responseTodos.status === 200 && responseMe.status === 200) {
         // Filtramos solo los publicados
-        const publicadosTodos = responseTodos.data.filter(
-          (blog) => blog.estado_publicacion === 1,
-        );
-        const publicadosMios = responseMe.data.filter(
-          (blog) => blog.estado_publicacion === 1,
-        );
+        const publicadosTodos = responseTodos.data
+        const publicadosMios = responseMe.data
 
         setAllBlogs(publicadosTodos);
         setMyBlogs(publicadosMios);
@@ -360,7 +356,7 @@ export default function Page() {
                 onClick={() => handleFilterChange("all")}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   activeFilter === "all"
-                    ? "bg-sky-50 dark:bg-sky-900 text-sky-600 border-sky-200 dark:border-sky-700"
+                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-sky-900 text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-700"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
@@ -372,7 +368,7 @@ export default function Page() {
                 onClick={() => handleFilterChange("mine")}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   activeFilter === "mine"
-                    ? "bg-sky-50 dark:bg-sky-900 text-sky-600 border-sky-200 dark:border-sky-700"
+                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-sky-900 text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-700"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
@@ -399,7 +395,7 @@ export default function Page() {
 
               <Link
                 href="/edition"
-                className="flex items-center gap-2 px-3 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition-colors"
+                className="flex items-center gap-2 px-3 py-2 bg-[rgba(140,82,255,1)] text-white rounded-lg hover:bg-[rgba(186,148,255,1)] transition-colors"
               >
                 <PlusCircleIcon className="w-4 h-4" />
                 <span className="hidden sm:inline">Crear Nuevo</span>
