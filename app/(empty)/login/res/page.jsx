@@ -2,7 +2,7 @@
 
 import axios from 'axios';
 import React, { useState, useEffect, Suspense } from 'react';
-import Swal from 'sweetalert2';
+import { fireSwal } from "@/lib/swal";
 import { useRouter, useSearchParams } from 'next/navigation';
 import url from '../../../../api/url';
 
@@ -19,7 +19,7 @@ function ResetPasswordForm() {
     useEffect(() => {
         const tokenParam = searchParams.get('token');
         if (!tokenParam) {
-            Swal.fire("Error", "Token inválido o expirado", "error");
+            fireSwal("Error", "Token inválido o expirado", "error");
             router.push('/login');
         } else {
             setToken(decodeURIComponent(tokenParam));
@@ -30,17 +30,17 @@ function ResetPasswordForm() {
         e.preventDefault();
 
         if (!password || !confirmPassword) {
-            Swal.fire("Error", "Todos los campos son obligatorios", "error");
+            fireSwal("Error", "Todos los campos son obligatorios", "error");
             return;
         }
 
         if (password !== confirmPassword) {
-            Swal.fire("Error", "Las contraseñas no coinciden", "error");
+            fireSwal("Error", "Las contraseñas no coinciden", "error");
             return;
         }
 
         if (!token) {
-            Swal.fire("Error", "Token no disponible", "error");
+            fireSwal("Error", "Token no disponible", "error");
             return;
         }
 
@@ -56,7 +56,7 @@ function ResetPasswordForm() {
                     'Accept': 'application/json'
                 }
             });
-            Swal.fire({
+            fireSwal({
                 title: "Éxito",
                 text: response.data.message,
                 icon: "success",
@@ -70,7 +70,7 @@ function ResetPasswordForm() {
         } catch (error) {
             console.error('Error completo:', error);
             const errorMessage = error.response?.data?.message || "Hubo un problema, intenta de nuevo";
-            Swal.fire("Error", errorMessage, "error");
+            fireSwal("Error", errorMessage, "error");
         }
         setLoading(false);
     };

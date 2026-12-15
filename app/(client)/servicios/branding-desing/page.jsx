@@ -1,6 +1,5 @@
 "use client";
-import WhatsAppButton from "../../components/WhatsAppButton";
-import MayaChatbot from "../../components/Chatbot";
+import DeferredFloatingWidgets from "../../components/DeferredFloatingWidgets";
 
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -301,8 +300,7 @@ export default function BrandingDesing() {
 
       </div>
 
-      <WhatsAppButton />
-      <MayaChatbot />
+      <DeferredFloatingWidgets />
       <style>{`
         .testimonials-bullet {
           width: 8px;

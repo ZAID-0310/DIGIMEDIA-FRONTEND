@@ -2,7 +2,7 @@
 
 import axios from 'axios';
 import React, { useState } from 'react';
-import Swal from 'sweetalert2';
+import { fireSwal } from "@/lib/swal";
 import { useRouter } from 'next/navigation';
 import url from '../../../../api/url';
 
@@ -18,7 +18,7 @@ export default function Page()  {
         e.preventDefault();
 
         if (!email.trim()) {
-            Swal.fire("Error", "Por favor ingresa tu correo electrónico", "error");
+            fireSwal("Error", "Por favor ingresa tu correo electrónico", "error");
             return;
         }
 
@@ -26,7 +26,7 @@ export default function Page()  {
         try {
             const response = await axios.post(`${URL_API}`, { email });
 
-            Swal.fire({
+            fireSwal({
                 title: "Éxito , Revisa tu Spam",
                 text: response.data.message,
                 icon: "success",
@@ -38,7 +38,7 @@ export default function Page()  {
                 router.push(`/login`);
             }, 3000); 
         } catch (error) {
-            Swal.fire("Error", error.response?.data?.message || "Hubo un problema, intenta de nuevo", "error");
+            fireSwal("Error", error.response?.data?.message || "Hubo un problema, intenta de nuevo", "error");
         }
         setLoading(false);
     };

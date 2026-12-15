@@ -5,8 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
-import WhatsAppButton from '../components/WhatsAppButton';
-import MayaChatbot from '../components/Chatbot';
+import DeferredFloatingWidgets from "../components/DeferredFloatingWidgets";
 import Testimonios2 from './components/Testimonios2';
 
 import 'swiper/css';
@@ -200,8 +199,7 @@ const Nosotros = () => {
         </Link>
       </div>
 
-      <WhatsAppButton />
-      <MayaChatbot />
+      <DeferredFloatingWidgets />
 
       {/* Transición oscura al final de la página (cercano al footer) obtenida del SVG */}
       <div className="absolute bottom-0 left-0 right-0 h-[648px] bg-gradient-to-b from-transparent to-[#05011A] pointer-events-none z-0" />

@@ -5,8 +5,7 @@ import auth_service from "./users/services/auth.service";
 import { usePathname, useRouter } from "next/navigation";
 import { getCookie } from "cookies-next";
 import { useState, useEffect } from "react";
-import Swal from "sweetalert2";
-import PersonIcon from "@mui/icons-material/Person";
+import { fireSwal } from "@/lib/swal";
 import { DisplayNameContext } from "./components/DisplayNameContext";
 import { dashboardLinks } from "./dashboardsLinks/dashboardsLinks";
 import { useAuth } from "../context/AuthContext";
@@ -15,7 +14,7 @@ import { LogOut, Menu, Moon, Sun, X } from "lucide-react";
 
 export default function RootLayout({ children }) {
   const pathname = usePathname();
-  const { logout } = useAuth();
+  const { logout, empleado: contextEmpleado } = useAuth();
 
   // Estado para el sidebar (inicia cerrado)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -63,7 +62,15 @@ export default function RootLayout({ children }) {
     return () => {
       isMounted = false;
     };
-  }, [pathname]);
+  }, []);
+
+  useEffect(() => {
+    if (!contextEmpleado) return;
+    setEmpleadoData((prev) => ({ ...(prev || {}), ...contextEmpleado }));
+    if (contextEmpleado.nombre) {
+      setDisplayName(contextEmpleado.nombre);
+    }
+  }, [contextEmpleado]);
 
   const nombre =
     empleadoData?.nombre || userData?.name?.split(" ")[0] || "No disponible";
@@ -90,7 +97,7 @@ export default function RootLayout({ children }) {
   const confirmLogout = () => {
     const isDark = darkMode;
 
-    Swal.fire({
+    fireSwal({
       html: `
       <div style="
         display: flex;

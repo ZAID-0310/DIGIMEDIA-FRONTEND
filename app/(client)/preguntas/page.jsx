@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import WhatsAppButton from "../components/WhatsAppButton";
-import MayaChatbot from "../components/Chatbot";
+import DeferredFloatingWidgets from "../components/DeferredFloatingWidgets";
 
 export default function Page() {
   const data = [
@@ -224,8 +223,7 @@ export default function Page() {
         </div>
       </div>
 
-      <WhatsAppButton />
-      <MayaChatbot />
+      <DeferredFloatingWidgets />
     </div>
   );
 }
