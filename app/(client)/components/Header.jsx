@@ -731,10 +731,10 @@ onClick={closeMenu}
                     <Link
                       href="#"
                       className="!inline-block relative !px-4 !py-2 !text-center !font-extrabold !text-[#f4d534] hover:!text-white transition-colors text-[15px] cursor-pointer
-    after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
-    after:h-[3px] after:bg-[#ffb800] after:rounded-full
-    after:transition-all after:duration-300 after:pointer-events-none
-    after:w-0 hover:after:w-[80%]"
+                                after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
+                                after:h-[3px] after:bg-[#ffb800] after:rounded-full
+                                after:transition-all after:duration-300 after:pointer-events-none
+                                after:w-0 hover:after:w-[80%]"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
