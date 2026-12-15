@@ -369,7 +369,7 @@ export default function Page() {
                 onClick={() => handleFilterChange("all")}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   activeFilter === "all"
-                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-sky-900 text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-700"
+                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-[rgba(140,82,255,0.15)] text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-200"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
@@ -381,7 +381,7 @@ export default function Page() {
                 onClick={() => handleFilterChange("mine")}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   activeFilter === "mine"
-                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-sky-900 text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-700"
+                    ? "bg-[rgba(140,82,255,0.15)] dark:[rgba(140,82,255,0.15)] text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-200"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
