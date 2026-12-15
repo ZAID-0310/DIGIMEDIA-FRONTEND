@@ -509,7 +509,10 @@ export default function LoginPage() {
                 ref={turnstileRef}
                 siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
                 onSuccess={(token) => setCaptchaToken(token)}
-                onError={() => setCaptchaToken(null)}
+                onError={(error) => {
+                  console.error("Turnstile error:", error);
+                  setCaptchaToken(null);
+                }}
                 onExpire={() => setCaptchaToken(null)}
                 options={{ theme: isDarkMode ? "dark" : "light" }}
               />

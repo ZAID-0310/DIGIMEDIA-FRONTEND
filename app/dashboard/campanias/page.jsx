@@ -165,7 +165,7 @@ export default function CampaniaListPage() {
               className={`px-4 py-1.5 text-sm rounded-full transition
       ${
         estado === ""
-          ? "bg-blue-600 text-white shadow"
+          ? "bg-[rgba(140,82,255,1)] text-white shadow"
           : "bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
       }
     `}
@@ -193,7 +193,7 @@ export default function CampaniaListPage() {
                     className={`px-4 py-1.5 text-sm rounded-full transition
           ${
             estado === opcion.value
-              ? "bg-blue-600 text-white shadow"
+              ? "bg-[rgba(140,82,255,1)] text-white shadow"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
           }
         `}
@@ -213,7 +213,7 @@ export default function CampaniaListPage() {
                     className={`px-4 py-1.5 text-sm rounded-full transition flex items-center gap-2
           ${
             activo
-              ? "bg-blue-600 text-white shadow"
+              ? "bg-[rgba(140,82,255,1)] text-white shadow"
               : "bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
           }
         `}
@@ -243,7 +243,7 @@ export default function CampaniaListPage() {
                 w-full text-left px-4 py-2 text-sm transition
                 ${
                   estado === opcion.value
-                    ? "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300"
+                    ? "bg-[rgba(140,82,255,0.15)] text-[rgba(140,82,255,1)] dark:bg-blue-900/30 dark:text-blue-300"
                     : "hover:bg-gray-100 dark:hover:bg-gray-700"
                 }
               `}
