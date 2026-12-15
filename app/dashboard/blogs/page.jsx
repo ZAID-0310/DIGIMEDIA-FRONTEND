@@ -141,12 +141,8 @@ export default function Page() {
 
       if (responseTodos.status === 200 && responseMe.status === 200) {
         // Filtramos solo los publicados
-        const publicadosTodos = responseTodos.data.filter(
-          (blog) => blog.estado_publicacion === 1,
-        );
-        const publicadosMios = responseMe.data.filter(
-          (blog) => blog.estado_publicacion === 1,
-        );
+        const publicadosTodos = responseTodos.data
+        const publicadosMios = responseMe.data
 
         setAllBlogs(publicadosTodos);
         setMyBlogs(publicadosMios);
@@ -245,6 +241,18 @@ export default function Page() {
     </div>
   );
 
+  const EstadoBadge = ({ estado }) => (
+    <span
+      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+        estado === 1
+          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+          : "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400"
+      }`}
+    >
+      {estado === 1 ? "Publicado" : "Borrador"}
+    </span>
+  );
+
   // Componente para la vista de tarjetas (móvil)
   const BlogCard = ({ blog }) => (
     <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 space-y-3">
@@ -277,6 +285,7 @@ export default function Page() {
             <span className="font-medium">Autor:</span>{" "}
             {blog.empleado?.nombre || "Desconocido"}
           </span>
+          <EstadoBadge estado={blog.estado_publicacion} />
         </div>
 
         <div className="flex gap-2">
@@ -360,7 +369,7 @@ export default function Page() {
                 onClick={() => handleFilterChange("all")}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   activeFilter === "all"
-                    ? "bg-sky-50 dark:bg-sky-900 text-sky-600 border-sky-200 dark:border-sky-700"
+                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-sky-900 text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-700"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
@@ -372,7 +381,7 @@ export default function Page() {
                 onClick={() => handleFilterChange("mine")}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   activeFilter === "mine"
-                    ? "bg-sky-50 dark:bg-sky-900 text-sky-600 border-sky-200 dark:border-sky-700"
+                    ? "bg-[rgba(140,82,255,0.15)] dark:bg-sky-900 text-[rgba(140,82,255,1)] border-sky-200 dark:border-sky-700"
                     : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                 }`}
               >
@@ -399,7 +408,7 @@ export default function Page() {
 
               <Link
                 href="/edition"
-                className="flex items-center gap-2 px-3 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition-colors"
+                className="flex items-center gap-2 px-3 py-2 bg-[rgba(140,82,255,1)] text-white rounded-lg hover:bg-[rgba(186,148,255,1)] transition-colors"
               >
                 <PlusCircleIcon className="w-4 h-4" />
                 <span className="hidden sm:inline">Crear Nuevo</span>
@@ -478,6 +487,9 @@ export default function Page() {
                     <th className="px-6 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider">
                       Autor
                     </th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-white uppercase tracking-wider">
+                      Estado
+                    </th>
                     <th className="px-6 py-3 text-right text-xs font-semibold text-white uppercase tracking-wider">
                       Acciones
                     </th>
@@ -517,6 +529,9 @@ export default function Page() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-700 dark:text-slate-200">
                         {blog.empleado.nombre || "Desconocido"}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        <EstadoBadge estado={blog.estado_publicacion} />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <div className="flex justify-end gap-2">
