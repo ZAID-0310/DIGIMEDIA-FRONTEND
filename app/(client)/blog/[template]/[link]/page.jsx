@@ -1,11 +1,13 @@
-import PlantillaClient1 from "../../plantilla1/PlantillaClient";
-import PlantillaClient2 from "../../plantilla2/PlantillaClient";
-import PlantillaClient3 from "../../plantilla3/PlantillaClient";
+import dynamic from "next/dynamic";
 import {
   getAllPublishedBlogs,
   getBlogByLinkServer,
   buildBlogMetadata,
 } from "../../services/blogApi.server";
+
+const PlantillaClient1 = dynamic(() => import("../../plantilla1/PlantillaClient"));
+const PlantillaClient2 = dynamic(() => import("../../plantilla2/PlantillaClient"));
+const PlantillaClient3 = dynamic(() => import("../../plantilla3/PlantillaClient"));
 
 const TEMPLATES = {
   plantilla1: { id: 1, Client: PlantillaClient1 },

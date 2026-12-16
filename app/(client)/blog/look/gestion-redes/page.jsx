@@ -2,8 +2,7 @@ import React from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Body3 from '../components/Body3'
-import WhatsAppButton from "../../../components/WhatsAppButton";
-import MayaChatbot from "../../../components/Chatbot";
+import DeferredFloatingWidgets from "../../../components/DeferredFloatingWidgets";
 
 export default function Page() {
     return (
@@ -31,8 +30,7 @@ export default function Page() {
             
             {/* Botones flotantes WhatsApp y Chatbot */}
             <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
-              <WhatsAppButton />
-              <MayaChatbot />
+              <DeferredFloatingWidgets />
             </div>
         </div>
         

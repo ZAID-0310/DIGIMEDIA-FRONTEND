@@ -43,7 +43,7 @@ async function optimizeMobileImages() {
       ? img.resize({ width: 721 }) 
       : img.resize({ width: 49 });
     
-    const outPath = outName + '.webp';
+    const outPath = outName.endsWith('.webp') ? outName : `${outName}.webp`;
     await targetImg.webp({ quality: 75 }).toFile(outPath);
     
   }

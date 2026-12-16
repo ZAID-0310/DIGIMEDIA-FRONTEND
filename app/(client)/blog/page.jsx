@@ -1,7 +1,6 @@
 import { Hero } from "../components/page_components/Hero";
 import Enlaces from "./components/Enlaces";
-import WhatsAppButton from "../components/WhatsAppButton";
-import MayaChatbot from "../components/Chatbot";
+import DeferredFloatingWidgets from "../components/DeferredFloatingWidgets";
 
 export default function Page() {
   return (
@@ -14,8 +13,7 @@ export default function Page() {
 
       {/* <Principal></Principal> */}
       <Enlaces></Enlaces>
-      <WhatsAppButton />
-      <MayaChatbot />
+      <DeferredFloatingWidgets />
     </>
   );
 }

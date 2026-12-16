@@ -8,7 +8,7 @@ import { ChevronDown, UserRound } from "lucide-react";
 import Image from "next/image";
 
 import { useAuth } from "@/app/context/AuthContext";
-import { dashboardLinks } from "@/app/dashboard/dashboardsLinks/dashboardsLinks";
+import { dashboardLinkItems } from "@/app/dashboard/dashboardsLinks/dashboardLinkItems";
 import auth_service from "@/app/dashboard/users/services/auth.service";
 
 export default function Header2() {
@@ -40,7 +40,7 @@ export default function Header2() {
   const submenuRefs = useRef({});
 
   const filterLinks = isAuthenticated
-    ? dashboardLinks.filter((item) => {
+    ? dashboardLinkItems.filter((item) => {
         const hasPermission =
           !item.permission || auth_service.hasPermission(item.permission);
         const hasRole = !item.role || auth_service.hasRole(item.role);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import { Loader2, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import Fetch from "../services/fetch";
 import Image from "next/image";
@@ -62,7 +62,7 @@ export default function Body1({ id_blog_body, fecha, bg_color, bg_type, bg_color
       } catch (error) {
         console.error("Error fetching blog data:", error);
         setError("Ocurrió un error al cargar el contenido");
-        Swal.fire({ title: "Error", text: "Ocurrió un error inesperado.", icon: "error", confirmButtonText: "OK" });
+        fireSwal({ title: "Error", text: "Ocurrió un error inesperado.", icon: "error", confirmButtonText: "OK" });
       } finally {
         setIsLoading(false);
       }

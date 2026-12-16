@@ -4,7 +4,7 @@ import url from "@/api/url";
 import axios from "axios";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import { User, Phone, Mail } from "lucide-react";
 
 /*
@@ -210,7 +210,7 @@ export default function ServicePopup({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.telefono.length !== 9) {
-      Swal.fire({
+      fireSwal({
         title: "Error",
         text: "El número de teléfono debe tener 9 dígitos",
         icon: "error",
@@ -232,7 +232,7 @@ export default function ServicePopup({
       };
       const response = await axios.post(`${API_URL}/api/modales`, payload);
       if (response.status === 201) {
-        Swal.fire({
+        fireSwal({
           title: "¡Mensaje enviado!",
           text: "Nos pondremos en contacto contigo pronto.",
           icon: "success",
@@ -242,7 +242,7 @@ export default function ServicePopup({
         setFormData({ nombre: "", telefono: "", correo: "" });
       }
     } catch (error) {
-      Swal.fire({
+      fireSwal({
         title: "Error",
         text: "Ocurrió un error al enviar tu mensaje",
         icon: "error",
