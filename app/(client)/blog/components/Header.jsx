@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import Fetch from "../services/fetch";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
@@ -67,7 +67,7 @@ export default function Header({ id_blog_head, bg_color, bg_type, bg_colors }) {
       } catch (error) {
         console.error("Error fetching blog header:", error);
         setError("Ocurrió un error al cargar el encabezado");
-        Swal.fire({
+        fireSwal({
           title: "Error",
           text: "Ocurrió un error inesperado.",
           icon: "error",

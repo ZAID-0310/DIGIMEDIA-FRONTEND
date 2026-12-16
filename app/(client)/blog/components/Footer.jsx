@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Fetch from "../services/fetch";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import { Loader2, AlertTriangle, ImageIcon, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -54,7 +54,7 @@ export default function Footer({ id_blog_footer, bg_color: propBgColor, bg_type:
       } catch (error) {
         console.error("Error fetching blog footer:", error);
         setError("Ocurrió un error al cargar el pie de página");
-        Swal.fire({
+        fireSwal({
           title: "Error",
           text: "Ocurrió un error inesperado.",
           icon: "error",

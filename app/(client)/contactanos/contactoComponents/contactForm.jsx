@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import { getCookie } from "cookies-next";
 import url from "../../../../api/url";
 import { Loader2 } from "lucide-react";
@@ -149,7 +149,7 @@ const ContactForm = () => {
 
     const nombreLimpio = formData.nombre.trim();
     if (nombreLimpio.length < 2 || !NOMBRE_VALIDO.test(nombreLimpio)) {
-      Swal.fire({
+      fireSwal({
         title: "Nombre inválido",
         text: "El nombre solo puede contener letras y espacios.",
         icon: "warning",
@@ -160,7 +160,7 @@ const ContactForm = () => {
     }
 
     if (!isValidPhoneNumber(phone, countryIso2.toUpperCase())) {
-      Swal.fire({
+      fireSwal({
         title: "Número inválido",
         text: "El número ingresado no es válido. Verifica la cantidad de dígitos.",
         icon: "warning",
@@ -171,7 +171,7 @@ const ContactForm = () => {
     }
 
     if (!formData.servicio) {
-      Swal.fire({
+      fireSwal({
         title: "Servicio requerido",
         text: "Selecciona el servicio que te interesa.",
         icon: "warning",
@@ -182,7 +182,7 @@ const ContactForm = () => {
     }
     const mensajeLimpio = formData.mensaje.trim();
     if (mensajeLimpio.length < 10) {
-      Swal.fire({
+      fireSwal({
         title: "Mensaje muy corto",
         text: "El mensaje debe contener al menos 10 caracteres.",
         icon: "warning",
@@ -191,7 +191,7 @@ const ContactForm = () => {
       return;
     }
     if (!MENSAJE_VALIDO.test(mensajeLimpio)) {
-      Swal.fire({
+      fireSwal({
         title: "Mensaje inválido",
         text: "El mensaje contiene caracteres no permitidos.",
         icon: "warning",
@@ -201,7 +201,7 @@ const ContactForm = () => {
     }
     const emailLimpio = formData.email.trim();
     if (!EMAIL_VALIDO.test(emailLimpio)) {
-      Swal.fire({
+      fireSwal({
         title: "Correo inválido",
         text: "Ingresa un correo válido, por ejemplo: ejemplo@gmail.com",
         icon: "warning",
@@ -228,7 +228,7 @@ const ContactForm = () => {
       );
 
       if (response.status === 201) {
-        Swal.fire({
+        fireSwal({
           title: "Mensaje Enviado Correctamente",
           text: "Nos pondremos en contacto contigo lo antes posible.",
           icon: "success",
@@ -247,7 +247,7 @@ const ContactForm = () => {
       }
     } catch (error) {
       console.error("Error:", error.response);
-      Swal.fire({
+      fireSwal({
         title: "Error",
         text: "No se pudo enviar el mensaje",
         icon: "error",

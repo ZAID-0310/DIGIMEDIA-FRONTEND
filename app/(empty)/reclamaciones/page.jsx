@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { getCookie } from "cookies-next";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 
 import url from "../../../api/url";
 import { Loader2 } from "lucide-react";
@@ -404,7 +404,7 @@ const ComplaintForm = () => {
     e.preventDefault();
 
     if (!isFormValid()) {
-      Swal.fire({
+      fireSwal({
         title: "Datos inválidos",
         text: "Por favor, revise los campos del formulario antes de enviar.",
         icon: "warning",
@@ -426,7 +426,7 @@ const ComplaintForm = () => {
       });
 
       if (response.status === 201) {
-        Swal.fire({
+        fireSwal({
           title: "Mensaje Enviado Correctamente",
           text: "Nos pondremos en contacto contigo lo antes posible.",
           icon: "success",
@@ -452,7 +452,7 @@ const ComplaintForm = () => {
         setAceptaPolitica(false);
         setCheckReclamo(false);
       } else {
-        Swal.fire({
+        fireSwal({
           title: "Error",
           text: "No se pudo enviar la reclamación correctamente.",
           icon: "error",
@@ -466,7 +466,7 @@ const ComplaintForm = () => {
         (error?.response?.data?.errors
           ? Object.values(error.response.data.errors).flat().join(" ")
           : "Ocurrió un error inesperado.");
-      Swal.fire({
+      fireSwal({
         title: "Error",
         text: errorMessage,
         icon: "error",
