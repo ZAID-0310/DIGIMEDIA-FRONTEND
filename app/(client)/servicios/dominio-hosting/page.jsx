@@ -1,7 +1,6 @@
 "use client";
 
-import WhatsAppButton from "../../components/WhatsAppButton";
-import MayaChatbot from "../../components/Chatbot";
+import DeferredFloatingWidgets from "../../components/DeferredFloatingWidgets";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -124,8 +123,7 @@ export default function DominioHosting() {
         </section>
       </main>
 
-      <WhatsAppButton />
-      <MayaChatbot />
+      <DeferredFloatingWidgets />
     </div>
   );
 }

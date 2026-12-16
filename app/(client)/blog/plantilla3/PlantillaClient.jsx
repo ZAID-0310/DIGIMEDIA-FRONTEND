@@ -2,14 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import { Loader2 } from "lucide-react";
 import Header from "../components/Header";
 import Body3 from "../components/Body3";
 import Footer from "../components/Footer";
 import Fetch from "../services/fetch";
-import WhatsAppButton from "../../components/WhatsAppButton";
-import MayaChatbot from "../../components/Chatbot";
+import DeferredFloatingWidgets from "../../components/DeferredFloatingWidgets";
 
 const TEMPLATE_ID = 3;
 
@@ -48,7 +47,7 @@ export default function PlantillaClient({ link }) {
         console.error("Error al obtener blog:", e);
         setError("Error inesperado");
         setIsLoading(false);
-        Swal.fire({
+        fireSwal({
           title: "Error",
           text: "No se pudo cargar el blog.",
           icon: "error",
@@ -226,8 +225,7 @@ export default function PlantillaClient({ link }) {
       </div>
 
       <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
-        <WhatsAppButton />
-        <MayaChatbot />
+        <DeferredFloatingWidgets />
       </div>
     </>
   );

@@ -102,22 +102,6 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
 
-        {/* Preloads responsivos de alta prioridad para la imagen LCP del Banner */}
-        <link
-          rel="preload"
-          as="image"
-          href="/optimized_images/image-home/celular-1.webp"
-          media="(max-width: 767px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/optimized_images/image-home/pc-1.webp"
-          media="(min-width: 768px)"
-          fetchPriority="high"
-        />
-
         <script
           id="theme-init"
           dangerouslySetInnerHTML={{

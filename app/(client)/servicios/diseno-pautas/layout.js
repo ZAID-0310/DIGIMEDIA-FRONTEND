@@ -1,4 +1,4 @@
-import ServicePopup from "@/components/ServicePopup";
+import ServicePopup from "../components/DynamicPopup";
 
 export const metadata = {
   title: "DigiMedia - Diseño Pautas",

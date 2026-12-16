@@ -8,6 +8,14 @@ const api_url = `${url}/api`;
 let memoryRole = null;
 let memoryPermissions = [];
 let memorySubtipoAdmin = null;
+let meInFlightPromise = null;
+let meCache = { token: null, timestamp: 0, data: null };
+const ME_CACHE_TTL_MS = 5000;
+
+const resetMeCache = () => {
+  meInFlightPromise = null;
+  meCache = { token: null, timestamp: 0, data: null };
+};
 
 /**
  * Parsea la respuesta JSON de forma segura.
@@ -120,6 +128,7 @@ const auth_service = {
         };
       }
 
+      resetMeCache();
       setAuthCookie("token", data.token);
       setAuthCookie("user", data.user);
 
@@ -176,46 +185,69 @@ const auth_service = {
     }
   },
 
-  me: async () => {
-    try {
-      const token = getCookie("token");
-      if (!token) return null;
-
-      const response = await fetch(`${api_url}/me`, {
-        method: "GET",
-        headers: {
-          authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await safeJsonParse(response);
-
-      if (!response.ok) {
-        if (response.status === 401) {
-          auth_service.clearAuthCookies();
-        }
-        throw new Error(
-          data.message || "Error al obtener información del usuario",
-        );
-      }
-
-      if (data.user) {
-        setAuthCookie("user", data.user);
-      }
-
-      if (data.empleado) {
-        setAuthCookie("empleado", data.empleado);
-      }
-
-      // Guardar en memoria
-      if (data.rol) memoryRole = data.rol;
-      if (data.permisos) memoryPermissions = data.permisos;
-
-      return data;
-    } catch (error) {
-      console.error("Error al obtener información del usuario:", error);
-      return { error: true, message: error.message };
+  me: async ({ force = false } = {}) => {
+    const token = getCookie("token");
+    if (!token) {
+      resetMeCache();
+      return null;
     }
+
+    if (
+      !force &&
+      meCache.token === token &&
+      meCache.data &&
+      Date.now() - meCache.timestamp < ME_CACHE_TTL_MS
+    ) {
+      return meCache.data;
+    }
+
+    if (!force && meInFlightPromise) {
+      return meInFlightPromise;
+    }
+
+    meInFlightPromise = (async () => {
+      try {
+        const response = await fetch(`${api_url}/me`, {
+          method: "GET",
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+        });
+
+        const data = await safeJsonParse(response);
+
+        if (!response.ok) {
+          if (response.status === 401) {
+            auth_service.clearAuthCookies();
+          }
+          throw new Error(
+            data.message || "Error al obtener información del usuario",
+          );
+        }
+
+        if (data.user) {
+          setAuthCookie("user", data.user);
+        }
+
+        if (data.empleado) {
+          setAuthCookie("empleado", data.empleado);
+        }
+
+        // Guardar en memoria
+        if (data.rol) memoryRole = data.rol;
+        if (data.permisos) memoryPermissions = data.permisos;
+
+        meCache = { token, timestamp: Date.now(), data };
+        return data;
+      } catch (error) {
+        console.error("Error al obtener información del usuario:", error);
+        return { error: true, message: error.message };
+      } finally {
+        meInFlightPromise = null;
+      }
+    })();
+
+    return meInFlightPromise;
   },
 
   logoutClient: (router) => {
@@ -234,6 +266,7 @@ const auth_service = {
     memoryRole = null;
     memoryPermissions = [];
     memorySubtipoAdmin = null;
+    resetMeCache();
   },
 
   getCurrentUser: () => {
@@ -317,7 +350,7 @@ const auth_service = {
   },
 
   refreshAuthData: async () => {
-    return await auth_service.me();
+    return await auth_service.me({ force: true });
   },
 
   isVerifiedAccount: () => {

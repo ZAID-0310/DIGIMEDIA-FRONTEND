@@ -1,13 +1,10 @@
-import { icon } from "@fortawesome/fontawesome-svg-core";
 import {
   ChartColumn,
   Component,
   FileText,
-  HandCoins,
   Home,
   Logs,
   Mail,
-  Settings,
   User,
   PhoneCall,
   Megaphone,
@@ -15,74 +12,24 @@ import {
   KeyIcon,
   MessageSquareQuote,
 } from "lucide-react";
+import { dashboardLinkItems } from "./dashboardLinkItems";
 
-export const dashboardLinks = [
-  { title: "Sección Principal", href: "/dashboard/main", icon: Home },
-  {
-    title: "Empleados",
-    href: "/dashboard/empleados",
-    permission: "ver-empleados",
-    role: "administrador, marketing",
-    icon: User,
-  },
-  {
-    title: "Contactanos",
-    href: "/dashboard/contactanos",
-    permission: "ver-contactos",
-    icon: Mail,
-  },
-  {
-    title: "Modales",
-    href: "/dashboard/modales",
-    permission: "ver-modales",
-    icon: Component,
-  },
-  {
-    title: "Roles",
-    href: "/dashboard/roles",
-    role: "administrador",
-    icon: Shield,
-  },
-  {
-    title: "Permisos",
-    href: "/dashboard/permisos",
-    role: "administrador",
-    icon: KeyIcon,
-  },
-  {
-    title: "Reclamaciones",
-    href: "/dashboard/reclamaciones",
-    permission: "ver-reclamaciones",
-    icon: FileText,
-  },
-  {
-    title: "Blogs",
-    href: "/dashboard/blogs",
-    permission: "crear-blogs",
-    icon: Logs,
-  },
-  {
-    title: "Testimonios",
-    href: "/dashboard/testimonios",
-    permission: "ver-testimonios",
-    icon: MessageSquareQuote,
-  },
-  {
-    title: "Métricas",
-    href: "/dashboard/metricas",
-    icon: ChartColumn,
-    role: "administrador, marketing",
-  },
-  {
-    title: "WhatsApp",
-    href: "/dashboard/whatsapp",
-    icon: PhoneCall,
-    role: "administrador, marketing",
-  },
-  {
-    title: "Campañas",
-    href: "/dashboard/campanias",
-    icon: Megaphone,
-    role: "marketing, administrador",
-  },
-];
+const iconsByHref = {
+  "/dashboard/main": Home,
+  "/dashboard/empleados": User,
+  "/dashboard/contactanos": Mail,
+  "/dashboard/modales": Component,
+  "/dashboard/roles": Shield,
+  "/dashboard/permisos": KeyIcon,
+  "/dashboard/reclamaciones": FileText,
+  "/dashboard/blogs": Logs,
+  "/dashboard/testimonios": MessageSquareQuote,
+  "/dashboard/metricas": ChartColumn,
+  "/dashboard/whatsapp": PhoneCall,
+  "/dashboard/campanias": Megaphone,
+};
+
+export const dashboardLinks = dashboardLinkItems.map((item) => ({
+  ...item,
+  icon: iconsByHref[item.href],
+}));

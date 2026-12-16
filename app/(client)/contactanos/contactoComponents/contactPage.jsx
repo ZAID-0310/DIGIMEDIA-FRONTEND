@@ -1,8 +1,7 @@
 import ContactHero from "./ContactHero";
 import InfoCard from "./InfoCard";
 import ContactForm from "./contactForm";
-import WhatsAppButton from "../../components/WhatsAppButton";
-import MayaChatbot from "../../components/Chatbot";
+import DeferredFloatingWidgets from "../../components/DeferredFloatingWidgets";
 
 const ContactPage = () => (
   <main
@@ -17,8 +16,7 @@ const ContactPage = () => (
         (columna izquierda, debajo del formulario) para que la imagen de la
         columna derecha pueda alinearse contra la altura de form+redes juntos. */}
     <ContactForm />
-    <WhatsAppButton />
-    <MayaChatbot />
+    <DeferredFloatingWidgets />
   </main>
 );
 

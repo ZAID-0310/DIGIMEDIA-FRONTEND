@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, Suspense, useRef } from "react";
-import Swal from "sweetalert2";
+import { fireSwal } from "@/lib/swal";
 import {
   Search,
   ArrowRight,
@@ -37,7 +37,7 @@ function EnlacesForm() {
       }
     } catch (error) {
       setDataResponse([]);
-      Swal.fire({
+      fireSwal({
         title: "Error",
         text: "Ocurrió un error inesperado.",
         icon: "error",

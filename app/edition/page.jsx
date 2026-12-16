@@ -1,12 +1,27 @@
 "use client";
 import { useState, useEffect, Suspense } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, AlertCircle } from "lucide-react";
 
-// Componentes
-import TemplateSelector from "./components/preview/TemplateSelector";
-import FormMain from "./components/forms/FormMain";
-import TemplateRenderer from "./components/preview/TemplateRenderer";
+const EditorLoadingFallback = () => (
+  <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+    <div className="flex flex-col items-center space-y-4">
+      <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+      <p className="text-gray-600">Cargando editor de blogs...</p>
+    </div>
+  </div>
+);
+
+// Componentes cargados bajo demanda según la vista activa
+const TemplateSelector = dynamic(
+  () => import("./components/preview/TemplateSelector"),
+  { loading: () => <EditorLoadingFallback /> }
+);
+const FormMain = dynamic(
+  () => import("./components/forms/FormMain"),
+  { loading: () => <EditorLoadingFallback /> }
+);
 
 // Configuración
 import { PLANTILLA_IDS, getPlantillaConfig } from "./config/index";
