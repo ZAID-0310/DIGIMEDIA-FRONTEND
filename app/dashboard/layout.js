@@ -229,6 +229,7 @@ export default function RootLayout({ children }) {
                       pathname.includes("/empleados/") ? "" : match
                   )
                   .replace("/", "")
+                  .replace(/^main$/, "principal")
                   .toUpperCase()}
             </h1>
           </header>
