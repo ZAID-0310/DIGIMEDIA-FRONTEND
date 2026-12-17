@@ -51,6 +51,7 @@ export default function ModalRoles({
   const [isLoading, setIsLoading] = useState(false);
   const [permisosRol, setPermisosRol] = useState([]);
   const [permisosDisponibles, setPermisosDisponibles] = useState([]);
+  const [isLoadingPermisos, setIsLoadingPermisos] = useState(true);
 
   const isEditing = data !== null;
 
@@ -60,66 +61,44 @@ const isAdminRole = isEditing && data?.id_rol === 1;
   useEffect(() => {
     if (!isVisible) return;
 
-    const fetchPermisos = async () => {
-      try {
-        setIsLoading(true);
-        const permisosData = await role_service.getPermisos();
-        setPermisosDisponibles(permisosData.permisos || []);
-      } catch (err) {
-        console.error("Error al cargar el catálogo de permisos:", err);
+    let cancelado = false;
+    const rolId = data?.id_rol || data?.id;
+
+    setFormData({ nombre: data?.nombre || "" });
+    setPermisosRol([]);
+    setIsLoadingPermisos(true);
+
+    // Se esperan ambas peticiones para no pintar casillas sin marcar
+    Promise.all([
+      role_service.getPermisos(),
+      rolId ? role_service.getPermisosDelRol(rolId) : null,
+    ])
+      .then(([catalogo, delRol]) => {
+        if (cancelado) return;
+        setPermisosDisponibles(catalogo.permisos || []);
+        setPermisosRol(
+          (delRol?.permisos || []).map((p) => p.id_permiso || p.id || p),
+        );
+      })
+      .catch((err) => {
+        if (cancelado) return;
+        console.error("Error al cargar los permisos:", err);
+        // Sin lista no se puede guardar encima de los permisos actuales
+        setPermisosDisponibles([]);
         toast({
-          title: "Error de catálogo",
-          description: "No se pudo cargar la lista completa de permisos.",
+          title: "Error",
+          description: "No se pudieron cargar los permisos. Cierra e intenta de nuevo.",
           variant: "destructive",
         });
-      } finally {
-        setIsLoading(false);
-      }
+      })
+      .finally(() => {
+        if (!cancelado) setIsLoadingPermisos(false);
+      });
+
+    return () => {
+      cancelado = true;
     };
-
-    fetchPermisos();
-  }, [isVisible]);
-
-  useEffect(() => {
-    if (!isVisible) return;
-
-    if (isEditing && data) {
-      setFormData({ nombre: data.nombre || "" });
-
-      const rolId = data.id_rol || data.id;
-      if (rolId) {
-        const cargarPermisosDelRol = async () => {
-          try {
-            setIsLoading(true);
-            console.log(
-              "Cargando permisos desde el servicio para el Rol ID:",
-              rolId,
-            );
-            
-            const resultado = await role_service.getPermisosDelRol(rolId);
-            const permisosAsignados = resultado?.permisos || [];
-
-            const idsPermisosActuales = permisosAsignados.map(
-              (p) => p.id_permiso || p.id || p,
-            );
-            setPermisosRol(idsPermisosActuales);
-          } catch (error) {
-            console.error(
-              "Error al obtener los permisos del rol en el modal:",
-              error,
-            );
-          } finally {
-            setIsLoading(false);
-          }
-        };
-
-        cargarPermisosDelRol();
-      }
-    } else {
-      setFormData({ nombre: "" });
-      setPermisosRol([]);
-    }
-  }, [isVisible, isEditing, data]);
+  }, [isVisible, data]);
 
   if (!isVisible) return null;
 
@@ -134,6 +113,7 @@ const isAdminRole = isEditing && data?.id_rol === 1;
     setError({ status: undefined, message: "" });
     setPermisosRol([]);
     setFormData({ nombre: "" });
+    setIsLoadingPermisos(true);
     if (typeof onClose === "function") onClose();
   }
 
@@ -311,10 +291,16 @@ const isAdminRole = isEditing && data?.id_rol === 1;
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-lg">Permisos Disponibles</h3>
               <span className="text-sm text-gray-500">
-                {permisosRol.length} seleccionados
+                {!isLoadingPermisos && `${permisosRol.length} seleccionados`}
               </span>
             </div>
 
+            {isLoadingPermisos ? (
+              <div role="status" className="flex justify-center items-center h-40 text-[#8c52ff]">
+                <Shield className="h-8 w-8 animate-spin" />
+                <span className="ml-2">Cargando permisos...</span>
+              </div>
+            ) : (
             <div className="max-h-[400px] overflow-y-auto pr-2">
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {permisosDisponibles.map((permiso) => {
@@ -395,6 +381,7 @@ const isAdminRole = isEditing && data?.id_rol === 1;
                 })}
               </div>
             </div>
+            )}
           </div>
 
           {/* BOTONES */}
@@ -408,7 +395,7 @@ const isAdminRole = isEditing && data?.id_rol === 1;
             </button>
             <button
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || isLoadingPermisos}
               className="px-6 py-3 rounded-xl bg-[#8c52ff] hover:bg-[#7a45eb] text-white font-semibold transition"
             >
               {isLoading
