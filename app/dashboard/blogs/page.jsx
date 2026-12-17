@@ -233,7 +233,7 @@ export default function Page() {
       </p>
       <Link
         href="/edition"
-        className="inline-flex items-center px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition-colors"
+        className="inline-flex items-center px-4 py-2 bg-[rgba(140,82,255,1)] text-white rounded-lg hover:bg-[rgba(186,148,255,1)] transition-colors"
       >
         <Plus className="w-4 h-4 mr-2" />
         Crear nuevo blog
@@ -450,18 +450,22 @@ export default function Page() {
       ) : filteredBlogs.length === 0 ? (
         <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm">
           <EmptyState
-            message={
-              activeFilter === "all"
-                ? "No hay blogs disponibles en la plataforma. ¡Crea el primero!"
-                : "No has creado ningún blog todavía. ¡Comienza a compartir tu conocimiento!"
-            }
-            icon={
-              activeFilter === "all" ? (
-                <FileText className="w-6 h-6 text-slate-400" />
-              ) : (
-                <User className="w-6 h-6 text-slate-400" />
-              )
-            }
+              message={
+                searchQuery.trim()
+                    ? `No se encontraron blogs que coincidan con "${searchQuery.trim()}". Intenta con otro título.`
+                    : activeFilter === "all"
+                        ? "No hay blogs disponibles en la plataforma. ¡Crea el primero!"
+                        : "No has creado ningún blog todavía. ¡Comienza a compartir tu conocimiento!"
+              }
+              icon={
+                searchQuery.trim() ? (
+                    <Search className="w-6 h-6 text-slate-400" />
+                ) : activeFilter === "all" ? (
+                    <FileText className="w-6 h-6 text-slate-400" />
+                ) : (
+                    <User className="w-6 h-6 text-slate-400" />
+                )
+              }
           />
         </div>
       ) : (
@@ -571,6 +575,7 @@ export default function Page() {
             </div>
           </div>
 
+          {/*Paginación (escritorio) */}
           {totalPages > 1 && (
             <div className="hidden lg:flex items-center justify-between bg-white dark:bg-slate-800 rounded-xl shadow-sm p-4 mb-6">
               <div className="text-sm text-slate-500 dark:text-slate-400">
@@ -600,7 +605,7 @@ export default function Page() {
                       onClick={() => setCurrentPage(page)}
                       className={`w-9 h-9 rounded-lg border ${
                         currentPage === page
-                          ? "bg-sky-50 dark:bg-sky-900 text-sky-600 border-sky-200 dark:border-sky-700 font-medium"
+                          ? "bg-[rgba(140,82,255,1)] dark:bg-[rgba(140,82,255,1)] text-white border-sky-200 font-medium hover:text-black hover:bg-slate-50 dark:hover:text-white dark:hover:bg-slate-700"
                           : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                       }`}
                     >
