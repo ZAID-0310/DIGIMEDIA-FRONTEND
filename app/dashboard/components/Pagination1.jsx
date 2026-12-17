@@ -3,10 +3,13 @@
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
-export default function Pagination1({ filteredData, currentPage, totalPages,perPage = 10, totalItems  }) {
+export default function Pagination1({ filteredData, currentPage, totalPages,perPage = 15, totalItems  }) {
   const router = useRouter();
-  const current = Number(currentPage);
-  const total = totalItems ?? filteredData.length; //fallback por si  no se pasa
+  const current = Number(currentPage) || 1;
+  const total = totalItems ?? filteredData.length; 
+
+  const startItem = total === 0 ? 0 : (current - 1) * perPage + 1;
+  const endItem = Math.min(current * perPage, total);
 
   // Función para generar los números de página visibles
   const getPageNumbers = () => {
@@ -79,9 +82,9 @@ export default function Pagination1({ filteredData, currentPage, totalPages,perP
         <div>
           <p className="text-sm text-gray-700 dark:text-gray-300">
             Mostrando{' '}
-            <span className="font-medium">{Math.min((current - 1) * perPage + 1,total)}</span>
+            <span className="font-medium">{startItem}</span>
             {' '}-{' '}
-            <span className="font-medium">{Math.min(current * perPage, total)}</span>
+            <span className="font-medium">{endItem}</span>
             {' '}de{' '}
             <span className="font-medium">{total}</span> resultados
           </p>
