@@ -367,21 +367,21 @@ export default function TemplateSelector({
                   <SwiperSlide key={config.id} className="h-auto py-2">
                     <div
                       key={config.id}
-                      className="h-[600px]" /* CAMBIO 2: h-full agregado aquí */
+                      className="h-auto" /* CAMBIO 2: h-full agregado aquí */
                       onClick={() => handleTemplateSelect(config.id)}
                       onMouseEnter={() => setHoveredTemplate(config.id)}
                       onMouseLeave={() => setHoveredTemplate(null)}
                     >
                       {/* Template Card */}
-                      <div className="bg-white rounded-2xl overflow-hidden shadow-lg h-full flex flex-col ">
+                      <div className="bg-white rounded-2xl overflow-hidden shadow-lg h-auto flex flex-col ">
                         {" "}
                         {/* CAMBIO 3: h-full flex flex-col justify-between agregado */}
                         {/* Parte superior de la tarjeta (Preview + Info) */}
-                        <div className="flex flex-col flex-grow justify-between overflow-y-auto">
+                        <div className="flex flex-col flex-grow justify-between">
                           {" "}
                           {/* CAMBIO 4: Wrapper superior flex flex-col flex-grow */}
                           {/* Preview Area */}
-                          <div className="relative h-64 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
+                          <div className="relative h-48 sm:h-64 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
                             {/* Mock Layout Preview */}
                             <div className="p-4 h-full">
                               {/* Header */}
