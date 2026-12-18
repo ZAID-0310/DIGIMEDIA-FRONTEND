@@ -26,14 +26,16 @@ const API_BASE_URL = `${url}/api/modales`;
 
 export default function Page() {
   const searchParams = useSearchParams();
-  const currentPage = searchParams.get("page") || 1;
+  const currentPage = Number(searchParams.get("page")) || 1;
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
-  const [totalPages, setTotalPages] = useState(0); // ⚠️ CAMBIADO A 0
+  const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const router = useRouter();
+  const [perPage, setPerPage] = useState(15);
+  const [totalItems, setTotalItems] = useState(0);
 
   async function fetchModals(pageTarget = 1, query = "") {
     setIsRefreshing(true);
@@ -41,7 +43,7 @@ export default function Page() {
 
     try {
       const response = await axios.get(
-        `${API_BASE_URL}?page=${pageTarget}&search=${query}`,
+        `${API_BASE_URL}?page=${pageTarget}&search=${encodeURIComponent(query)}`,
         {
           headers: {
             Authorization: `Bearer ${getCookie("token")}`,
@@ -49,25 +51,24 @@ export default function Page() {
         },
       );
 
-      const dataArray = response.data.data || [];
+      const result = response.data;
+      const dataArray = Array.isArray(result.data) ? result.data: [];
 
       setData(dataArray);
       setFilteredData(dataArray);
 
-      let totalPaginas = 1;
-
-      if (response.data.last_page) {
-        totalPaginas = response.data.last_page;
-      } else if (response.data.meta && response.data.meta.last_page) {
-        totalPaginas = response.data.meta.last_page;
-      } else if (response.data.total) {
-        totalPaginas = Math.ceil(response.data.total / 15);
-      } else if (response.data.meta && response.data.meta.total) {
-        totalPaginas = Math.ceil(response.data.meta.total / 15);
-      }
+      const perPageApi = Number(result.per_page) || 15;
+      const totalApi = Number(result.total) ?? dataArray.length;
+      const totalPaginas =
+        Number(result.last_page) || Math.max(1, Math.ceil(totalApi / perPageApi));
 
       setTotalPages(totalPaginas);
+      setPerPage(perPageApi);
+      setTotalItems(totalApi);
+
+      
     } catch (error) {
+      console.error("Error al obtener modales:", error);
       if (error.response && error.response.status === 401) {
         Swal.fire({
           title: "Sesión Expirada",
@@ -268,11 +269,15 @@ export default function Page() {
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
+      if(searchTerm.trim() !== "" && currentPage !== 1){
+        router.push("?page=1");
+        return;
+      }
       fetchModals(currentPage, searchTerm);
     }, 400);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [searchTerm, currentPage]);
+  }, [searchTerm, currentPage, router]);
 
   const exportToCSV = () => {
     if (filteredData.length === 0) {
@@ -643,6 +648,8 @@ export default function Page() {
               filteredData={filteredData}
               currentPage={currentPage}
               totalPages={totalPages}
+              perPage={perPage}
+              totalItems={totalItems}
             />
           </>
         )}

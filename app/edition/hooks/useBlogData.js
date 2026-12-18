@@ -133,6 +133,9 @@ export default function useBlogData(
   // ========== ESTADO PARA CARDID (REQUERIDO PARA SUBIR IMÁGENES) ==========
   const [cardId, setCardId] = useState(null);
 
+  // Autor original del blog (se conserva al editar)
+  const [originalEmpleadoId, setOriginalEmpleadoId] = useState(null);
+
   // ========== FUNCIÓN HELPER PARA LIMPIAR BLOB URLS ==========
   const cleanupBlobUrls = useCallback(() => {
     // Usar utilidad centralizada para limpiar URLs blob temporales
@@ -197,6 +200,10 @@ export default function useBlogData(
 
       setBlogRelations(relations);
 
+      if (blogResponse.id_empleado) {
+        setOriginalEmpleadoId(blogResponse.id_empleado);
+      }
+
       setFormEncabezadoHeader((prev) => ({
         ...prev,
         ...blogResponse,
@@ -233,6 +240,10 @@ export default function useBlogData(
         );
         if (associatedCard) {
           setCardId(associatedCard.id_card);
+          // La columna "Autor" del listado sale de la card: conservar su autor
+          if (associatedCard.id_empleado) {
+            setOriginalEmpleadoId(associatedCard.id_empleado);
+          }
           if (associatedCard.id_plantilla) {
             setResolvedPlantillaId(Number(associatedCard.id_plantilla));
           }
@@ -887,7 +898,7 @@ descripcion: footerEnabled
             fileFooterFile3,
           },
           plantillaId: resolvedPlantillaId,
-          empleadoId: getEmpleadoId(),
+          empleadoId: originalEmpleadoId || getEmpleadoId(),
           cardId,
           blogRelations,
           isPublicado: estado_publicacion
@@ -937,6 +948,7 @@ descripcion: footerEnabled
     saveFooter,
     saveCard,
     getEmpleadoId,
+    originalEmpleadoId,
     blogRelations,
     cardId,
   ]);
