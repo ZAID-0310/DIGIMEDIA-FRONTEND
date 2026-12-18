@@ -223,13 +223,7 @@ export default function RootLayout({ children }) {
 
             <h1 className="flex-1 text-center text-white font-semibold text-sm sm:text-xl lg:text-3xl truncate px-4">
               <span className="hidden sm:inline">SECCIÓN: </span>
-              {pathname
-                  .slice(pathname.indexOf("/", 1) + 1)
-                  .replace(/\/[^/]+\/?$/, (match) =>
-                      pathname.includes("/empleados/") ? "" : match
-                  )
-                  .replace("/", "")
-                  .toUpperCase()}
+              {pathname.split("/")[2]?.toUpperCase()}
             </h1>
           </header>
 
