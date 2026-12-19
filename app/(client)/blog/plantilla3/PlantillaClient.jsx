@@ -155,9 +155,9 @@ export default function PlantillaClient({ link }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <Loader2 className="h-12 w-12 text-gray-700 animate-spin" />
-        <p className="text-gray-700 ml-3">Cargando blog...</p>
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <Loader2 className="h-12 w-12 text-gray-300 animate-spin" />
+        <p className="text-gray-300 ml-3">Cargando blog...</p>
       </div>
     );
   }

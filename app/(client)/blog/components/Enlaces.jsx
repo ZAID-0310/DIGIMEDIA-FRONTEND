@@ -126,7 +126,7 @@ function EnlacesForm() {
                 Artículos Destacados
               </h2>
               {!isLoading && filteredData.length > 0 && (
-                <p className="text-[12px] text-[#FFB800]">
+                <p className="text-[13px] md:text-[15px] lg:text-[17px] text-[#FFB800]">
                   Mostrando {getCurrentPageItems().length} de{" "}
                   {filteredData.length} elementos
                 </p>
