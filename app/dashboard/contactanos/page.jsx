@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import axios from "axios";
 import { setCookie, getCookie, deleteCookie } from "cookies-next";
@@ -26,7 +26,6 @@ const URL_API = `${url}/api/contactanos`;
 export default function Page() {
   const searchParams = useSearchParams();
   const currentPage = searchParams.get("page") || 1;
-  const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,18 +34,24 @@ export default function Page() {
   const router = useRouter();
   const [totalItems, setTotalItems] = useState(0); //nuevo estado
 
+  const ultimaPeticion = useRef(0);
+
   async function fetchContacts(pageToFetch = currentPage) {
+    const peticion = ++ultimaPeticion.current;
     setIsRefreshing(true);
 
     try {
-      const response = await axios.get(`${URL_API}?page=${pageToFetch}`, {
+      const response = await axios.get(URL_API, {
+        params: { page: pageToFetch, search: searchTerm.trim() || undefined },
         headers: {
           Authorization: `Bearer ${getCookie("token")}`,
         },
       });
 
+      // Si llega tarde la respuesta de una búsqueda anterior, se descarta
+      if (peticion !== ultimaPeticion.current) return;
+
       const pageData = response.data.data || [];
-      setData(pageData);
       setFilteredData(pageData);
 
       let totalPaginas = 1;
@@ -55,7 +60,7 @@ export default function Page() {
         totalPaginas = response.data.last_page;
       } else if (response.data.meta && response.data.meta.last_page) {
         totalPaginas = response.data.meta.last_page;
-      } else if (response.data.total) {
+      } else if (response.data.total !== undefined) {
         totalPaginas = Math.ceil(response.data.total / 10);
       } else if (response.data.meta && response.data.meta.total) {
         totalPaginas = Math.ceil(response.data.meta.total / 10);
@@ -268,27 +273,16 @@ export default function Page() {
     }
   }
 
+  // Espera a que se deje de escribir antes de consultar
   useEffect(() => {
-    fetchContacts(currentPage);
-  }, [currentPage]);
+    const espera = setTimeout(() => fetchContacts(currentPage), 300);
+    return () => clearTimeout(espera);
+  }, [currentPage, searchTerm]);
 
-  useEffect(() => {
-    // NFD separa la letra de su tilde; luego se borra la tilde
-    const limpiar = (texto) =>
-      String(texto ?? "")
-        .normalize("NFD")
-        .replace(/\p{Diacritic}/gu, "")
-        .toLowerCase();
-    const busqueda = limpiar(searchTerm.trim());
-
-    setFilteredData(
-      data.filter((contacto) =>
-        [contacto.nombre, contacto.email, contacto.id_contactanos].some(
-          (campo) => limpiar(campo).includes(busqueda),
-        ),
-      ),
-    );
-  }, [searchTerm, data]);
+  function buscar(texto) {
+    setSearchTerm(texto);
+    if (Number(currentPage) !== 1) router.replace("?page=1");
+  }
 
   const exportToCSV = () => {
     if (filteredData.length === 0) {
@@ -350,7 +344,7 @@ export default function Page() {
                 placeholder="Buscar por nombre, correo o ID..."
                 className="pl-10 pr-4 py-2 w-full rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => buscar(e.target.value)}
               />
             </div>
 
@@ -546,7 +540,7 @@ export default function Page() {
                           )}
                           {searchTerm && (
                             <button
-                              onClick={() => setSearchTerm("")}
+                              onClick={() => buscar("")}
                               className="mt-3 text-[#8c52ff] text-sm font-medium hover:underline"
                             >
                               Limpiar búsqueda
