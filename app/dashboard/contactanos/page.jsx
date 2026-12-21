@@ -273,17 +273,21 @@ export default function Page() {
   }, [currentPage]);
 
   useEffect(() => {
-    if (searchTerm.trim() === "") {
-      setFilteredData(data);
-    } else {
-      const filtered = data.filter(
-        (contacto) =>
-          contacto.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          contacto.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          contacto.id_contactanos.toString().includes(searchTerm),
-      );
-      setFilteredData(filtered);
-    }
+    // NFD separa la letra de su tilde; luego se borra la tilde
+    const limpiar = (texto) =>
+      String(texto ?? "")
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase();
+    const busqueda = limpiar(searchTerm.trim());
+
+    setFilteredData(
+      data.filter((contacto) =>
+        [contacto.nombre, contacto.email, contacto.id_contactanos].some(
+          (campo) => limpiar(campo).includes(busqueda),
+        ),
+      ),
+    );
   }, [searchTerm, data]);
 
   const exportToCSV = () => {
