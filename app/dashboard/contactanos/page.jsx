@@ -1,4 +1,4 @@
-"use client";
+  "use client";
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -502,7 +502,7 @@ export default function Page() {
                                   `${contacto.estado ? 0 : 1}`,
                                 )
                               }
-                              title={`Cambiar a ${contacto.estado ? "Inactivo" : "Activo"}`}
+                              title={`Cambiar estado \na ${contacto.estado ? "Pendiente" : "Atendido"}`}
                               className={`p-1.5 rounded-lg transition-colors ${
                                 contacto.estado
                                   ? "bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/30"
