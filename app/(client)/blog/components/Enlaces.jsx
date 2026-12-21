@@ -12,6 +12,7 @@ import Fetch from "../services/fetch";
 import styles from "./enlaces.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import { normalizeText } from "@/utils/normalizeText";
 
 const ITEMS_PER_PAGE = 4;
 
@@ -61,8 +62,8 @@ function EnlacesForm() {
     } else {
       const filtered = safeData.filter(
         (card) =>
-          card.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          card.descripcion.toLowerCase().includes(searchTerm.toLowerCase()),
+          normalizeText(card.titulo).includes(normalizeText(searchTerm)) ||
+          normalizeText(card.descripcion).includes(normalizeText(searchTerm)),
       );
       setFilteredData(filtered);
       setTotalPages(Math.ceil(filtered.length / ITEMS_PER_PAGE));

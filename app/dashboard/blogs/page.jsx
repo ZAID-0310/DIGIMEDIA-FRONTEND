@@ -10,6 +10,7 @@ import HistorialAuditoria from "./components/HistorialAuditoria";
 import { useAuth } from "../../context/AuthContext";
 import Borradores from "./borradores/page";
 import url from "../../../api/url";
+import { normalizeText } from "@/utils/normalizeText";
 import {
   Search,
   Eye,
@@ -90,9 +91,9 @@ export default function Page() {
       return;
     }
 
-    const query = searchQuery.toLowerCase().trim();
+    const query = normalizeText(searchQuery).trim();
     const filtered = sourceData.filter((blog) =>
-      blog.titulo.toLowerCase().includes(query),
+      normalizeText(blog.titulo).includes(query),
     );
 
     setFilteredBlogs(filtered);
