@@ -3,7 +3,8 @@
 import url from "@/api/url";
 import axios from "axios";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
 import { fireSwal } from "@/lib/swal";
 import { User, Phone, Mail } from "lucide-react";
 
@@ -52,7 +53,16 @@ const InputField = ({
   </div>
 );
 
-const SubmitButton = ({ config, sending }) => (
+const SubmitButton = ({ config, sending, captcha }) => (
+  <>
+  <Turnstile
+    ref={captcha.ref}
+    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+    onSuccess={captcha.onToken}
+    onExpire={() => captcha.onToken(null)}
+    onError={() => captcha.onToken(null)}
+    options={{ appearance: "interaction-only" }}
+  />
   <button
     type="submit"
     disabled={sending}
@@ -65,6 +75,7 @@ const SubmitButton = ({ config, sending }) => (
       config.button_text || "ENVIAR"
     )}
   </button>
+  </>
 );
 
 function FormContent({
@@ -73,6 +84,7 @@ function FormContent({
   handleSubmit,
   config,
   sending,
+  captcha,
 }) {
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-[270px] space-y-2.5" toolname="submit_service_popup" tooldescription="Envía información de contacto a través del popup de servicio">
@@ -107,7 +119,7 @@ function FormContent({
         required
       />
 
-      <SubmitButton config={config} sending={sending} />
+      <SubmitButton config={config} sending={sending} captcha={captcha} />
     </form>
   );
 }
@@ -123,6 +135,9 @@ export default function ServicePopup({
   const [config, setConfig] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const captchaRef = useRef(null);
+  const captcha = { ref: captchaRef, onToken: setCaptchaToken };
   const [isMobile, setIsMobile] = useState(false);
   const [formData, setFormData] = useState({
     nombre: "",
@@ -218,13 +233,24 @@ export default function ServicePopup({
       });
       return;
     }
+    if (!captchaToken) {
+      fireSwal({
+        title: "Verificando",
+        text: "Espera un momento a que termine la verificación de seguridad e inténtalo de nuevo",
+        icon: "info",
+        confirmButtonText: "OK",
+      });
+      return;
+    }
     setSending(true);
     try {
       const payload = {
+        captcha_token: captchaToken,
         nombre: formData.nombre,
         telefono: formData.telefono,
         correo: formData.correo,
         id_servicio:
+          config?.id_servicio ||
           config?.subservicio?.id_servicio ||
           idServicio ||
           idSubservicio?.toString(),
@@ -242,14 +268,22 @@ export default function ServicePopup({
         setFormData({ nombre: "", telefono: "", correo: "" });
       }
     } catch (error) {
+      const data = error.response?.data;
+      const detalle = data?.errors
+        ? Object.values(data.errors).flat()[0]
+        : error.response?.status === 429
+          ? "Demasiados intentos, espera un minuto"
+          : null;
       fireSwal({
         title: "Error",
-        text: "Ocurrió un error al enviar tu mensaje",
+        text: detalle || "Ocurrió un error al enviar tu mensaje",
         icon: "error",
         confirmButtonText: "OK",
       });
     } finally {
       setSending(false);
+      captchaRef.current?.reset();
+      setCaptchaToken(null);
     }
   };
 
@@ -300,7 +334,7 @@ export default function ServicePopup({
               <div className="relative flex-1 h-full">
                 <Image src={rightImg} alt={config.right_alt || "Pop-up derecha"} fill className="object-cover object-left-top" style={{ opacity: (config.right_opacity || 100) / 100 }} unoptimized />
                 <div className="absolute inset-0 z-10 flex flex-col items-center justify-end pb-12">
-                  <FormContent formData={formData} handleChange={handleChange} handleSubmit={handleSubmit} config={config} sending={sending} />
+                  <FormContent formData={formData} handleChange={handleChange} handleSubmit={handleSubmit} config={config} sending={sending} captcha={captcha} />
                 </div>
               </div>
             </>
@@ -323,7 +357,7 @@ export default function ServicePopup({
                   </div>
                 )}
                 <div className={`h-full flex flex-col items-center px-8 ${leftImg ? "justify-end pb-12" : "justify-center"} relative z-10`}>
-                  <FormContent formData={formData} handleChange={handleChange} handleSubmit={handleSubmit} config={config} sending={sending} />
+                  <FormContent formData={formData} handleChange={handleChange} handleSubmit={handleSubmit} config={config} sending={sending} captcha={captcha} />
                 </div>
               </div>
             </>
@@ -343,7 +377,7 @@ export default function ServicePopup({
 
               {/* Formulario */}
               <div className="flex-1 px-8 flex flex-col items-center justify-center z-10">
-                <FormContent formData={formData} handleChange={handleChange} handleSubmit={handleSubmit} config={config} sending={sending} />
+                <FormContent formData={formData} handleChange={handleChange} handleSubmit={handleSubmit} config={config} sending={sending} captcha={captcha} />
               </div>
             </>
           )}
@@ -415,7 +449,7 @@ export default function ServicePopup({
               onChange={handleChange}
               required
             />
-            <SubmitButton config={config} sending={sending} />
+            <SubmitButton config={config} sending={sending} captcha={captcha} />
           </form>
         </div>
       </div>
