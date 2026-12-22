@@ -9,6 +9,7 @@ import url from "../../../../api/url"
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import auth_service from "../../users/services/auth.service"
+import { normalizeText } from "@/utils/normalizeText"
 import {
     Search,
     Eye,
@@ -134,9 +135,9 @@ export default function Borradores() {
             return
         }
 
-        const query = searchQuery.toLowerCase().trim()
+        const query = normalizeText(searchQuery).trim()
         const filtered = draftBlogs.filter((blog) =>
-            blog.titulo.toLowerCase().includes(query)
+            normalizeText(blog.titulo).includes(query)
         )
 
         setFilteredBlogs(filtered)
