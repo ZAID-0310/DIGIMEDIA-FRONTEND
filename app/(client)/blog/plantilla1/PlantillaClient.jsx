@@ -108,7 +108,7 @@ export default function PlantillaClient({ link }) {
           <div className="text-red-500 text-6xl mb-4">⚠️</div>
           <h1 className="text-2xl font-bold text-gray-800 mb-3">{error}</h1>
           <p className="text-gray-600 mb-6">
-            No pudimos cargar el contenido del blog. Por favor, intenta
+            No pudimos cargar el contenido del blog. Por favor, intentalo
             nuevamente.
           </p>
           <Link
