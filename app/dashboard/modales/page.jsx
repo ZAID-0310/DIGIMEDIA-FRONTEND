@@ -52,8 +52,6 @@ export default function Page() {
 
       let dataArray = response.data.data || [];
 
-      // Fallback: si el servidor no encuentra nada, buscar también por
-      // Servicio de Contrato / Subservicio recorriendo las páginas.
       const term = (query || "").trim().toLowerCase();
       if (term && dataArray.length === 0) {
         const headers = { Authorization: `Bearer ${getCookie("token")}` };
