@@ -502,7 +502,11 @@ function PageContent() {
   async function enviarWat(id_modal_wat) {
     try {
       setIsLoadingWat(true);
-      window.open(`${url}/api/modales/send_wat/${id_modal_wat}`, "_blank");
+      const { data } = await axios.get(
+        `${url}/api/modales/send_wat/${id_modal_wat}`,
+        { headers: { Authorization: `Bearer ${getCookie("token")}` } },
+      );
+      window.open(data.url, "_blank");
     } catch (error) {
       Swal.fire({
         title: "Error",

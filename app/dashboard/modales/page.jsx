@@ -18,9 +18,11 @@ import {
   Download,
   RefreshCw,
   Contact,
+  Plus,
 } from "lucide-react";
 import auth_service from "../users/services/auth.service";
 import Link from "next/link";
+import CrearModal from "./components/CrearModal";
 
 const API_BASE_URL = `${url}/api/modales`;
 
@@ -33,6 +35,7 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [showCrear, setShowCrear] = useState(false);
   const router = useRouter();
   const [perPage, setPerPage] = useState(15);
   const [totalItems, setTotalItems] = useState(0);
@@ -319,6 +322,12 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-6 flex flex-col w-full bg-gray-50 dark:bg-gray-900 overflow-y-auto">
+      {showCrear && (
+        <CrearModal
+          onClose={() => setShowCrear(false)}
+          onCreated={() => fetchModals(1, searchTerm)}
+        />
+      )}
       <div className="bg-white rounded-xl shadow-sm p-6 mb-6 dark:bg-gray-800 dark:text-white">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
@@ -338,6 +347,15 @@ export default function Page() {
             </div>
 
             <div className="flex gap-2">
+              <button
+                onClick={() => setShowCrear(true)}
+                className="flex items-center gap-2 px-3 py-2 bg-[#8c52ff] text-white rounded-lg hover:opacity-90 transition-opacity"
+                title="Crear modal"
+              >
+                <Plus size={18} />
+                <span className="hidden sm:inline">Crear modal</span>
+              </button>
+
               <button
                 onClick={exportToCSV}
                 className="flex items-center gap-2 px-3 py-2 bg-green-50 text-green-600 rounded-lg border border-green-100 hover:bg-green-100 transition-colors dark:bg-green-900/20 dark:text-green-400 dark:border-green-800 dark:hover:bg-green-900/30"
