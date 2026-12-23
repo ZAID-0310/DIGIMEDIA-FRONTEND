@@ -33,6 +33,7 @@ export default function Page() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [estadoFilter, setEstadoFilter] = useState("todos");
   const router = useRouter();
 
   async function fetchModals(pageTarget = 1, query = "") {
@@ -49,7 +50,36 @@ export default function Page() {
         },
       );
 
-      const dataArray = response.data.data || [];
+      let dataArray = response.data.data || [];
+
+      // Fallback: si el servidor no encuentra nada, buscar también por
+      // Servicio de Contrato / Subservicio recorriendo las páginas.
+      const term = (query || "").trim().toLowerCase();
+      if (term && dataArray.length === 0) {
+        const headers = { Authorization: `Bearer ${getCookie("token")}` };
+        const first = await axios.get(`${API_BASE_URL}?page=1&search=`, {
+          headers,
+        });
+        const lastPage =
+          first.data.last_page || first.data.meta?.last_page || 1;
+        let all = first.data.data || [];
+        for (let p = 2; p <= lastPage; p++) {
+          const r = await axios.get(`${API_BASE_URL}?page=${p}&search=`, {
+            headers,
+          });
+          all = all.concat(r.data.data || []);
+        }
+        dataArray = all.filter((m) =>
+          [
+            m.servicio?.nombre,
+            m.subservicio?.nombre,
+            m.nombre,
+            m.correo,
+            m.email,
+            String(m.id_modalservicio),
+          ].some((v) => v && String(v).toLowerCase().includes(term)),
+        );
+      }
 
       setData(dataArray);
       setFilteredData(dataArray);
@@ -274,6 +304,14 @@ export default function Page() {
     return () => clearTimeout(delayDebounceFn);
   }, [searchTerm, currentPage]);
 
+  useEffect(() => {
+    setFilteredData(
+      estadoFilter === "todos"
+        ? data
+        : data.filter((m) => !!Number(m.estado) === (estadoFilter === "activo")),
+    );
+  }, [data, estadoFilter]);
+
   const exportToCSV = () => {
     if (filteredData.length === 0) {
       Swal.fire({
@@ -325,12 +363,22 @@ export default function Page() {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               <input
                 type="text"
-                placeholder="Buscar por nombre, correo o ID..."
+                placeholder="Buscar por nombre, correo, servicio o ID..."
                 className="pl-10 pr-4 py-2 w-full rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
+
+            <select
+              value={estadoFilter}
+              onChange={(e) => setEstadoFilter(e.target.value)}
+              className="px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            >
+              <option value="todos">Todos</option>
+              <option value="activo">Activos</option>
+              <option value="inactivo">Inactivos</option>
+            </select>
 
             <div className="flex gap-2">
               <button
