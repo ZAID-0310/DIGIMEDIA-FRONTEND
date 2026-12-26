@@ -2,7 +2,7 @@
 
 import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect } from "react";
-import { Check, Plus, Search, Shield, Trash, Send } from "lucide-react";
+import { Check, Plus, Search, Shield, Trash, Send, Pencil } from "lucide-react";
 
 import role_service from "../services/role_service";
 
@@ -26,7 +26,7 @@ const ADMIN_CRITICAL_SLUGS = [
 const PERMISSION_CATEGORIES = {
   "Ver ": { nombre: "Visualización", icon: <Search className="h-4 w-4" /> },
   "Crear ": { nombre: "Creación", icon: <Plus className="h-4 w-4" /> },
-  "Editar ": { nombre: "Edición", icon: <Check className="h-4 w-4" /> },
+  "Editar ": { nombre: "Edición", icon: <Pencil className="h-4 w-4" /> },
   "Eliminar ": { nombre: "Eliminación", icon: <Trash className="h-4 w-4" /> },
   "Enviar ": { nombre: "Enviar", icon: <Send className="h-4 w-4" /> },
   other: { nombre: "Otras Operaciones", icon: <Shield className="h-4 w-4" /> },
