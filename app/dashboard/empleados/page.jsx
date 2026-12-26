@@ -11,7 +11,7 @@ import {
   X,
   RefreshCw,
   Filter,
-  ShieldAlert,
+  //ShieldAlert,
 } from "lucide-react";
 import Pagination from "../components/Pagination";
 import Table from "../components/DataTable";
@@ -62,7 +62,7 @@ export default function Page() {
   const [searchTerm, setSearchTerm] = useState("");
   const [roles, setRoles] = useState([]);
   const [selectedRole, setSelectedRole] = useState("all");
-  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  //const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [error, setError] = useState(null);
 
   const ID_SECRET = "FRONT_DIGIMEDIA_16_12_26";
@@ -219,27 +219,27 @@ export default function Page() {
     });
   }
 
-  function onUpdate(idUpdate) {
-    const selectedData = data.find((r) => r.id_empleado == idUpdate);
-    const empleadoAutenticado = auth_service.getCurrentEmpleado();
-    const empleadoAutenticadoId = empleadoAutenticado?.id_empleado;
+  // function onUpdate(idUpdate) {
+  //   const selectedData = data.find((r) => r.id_empleado == idUpdate);
+  //   const empleadoAutenticado = auth_service.getCurrentEmpleado();
+  //   const empleadoAutenticadoId = empleadoAutenticado?.id_empleado;
 
-    if (selectedData && selectedData.id_user !== empleadoAutenticadoId) {
-      setShowPrivacyModal(true);
-      return;
-    }
+  //   if (selectedData && selectedData.id_user !== empleadoAutenticadoId) {
+  //     setShowPrivacyModal(true);
+  //     return;
+  //   }
 
-    if (!selectedData) return;
+  //   if (!selectedData) return;
 
-    const preparedData = {
-      ...selectedData,
-      id_empleado: selectedData.id || selectedData.id_empleado,
-      id_rol: selectedData.rol?.id_rol ? String(selectedData.rol.id_rol) : "",
-    };
+  //   const preparedData = {
+  //     ...selectedData,
+  //     id_empleado: selectedData.id || selectedData.id_empleado,
+  //     id_rol: selectedData.rol?.id_rol ? String(selectedData.rol.id_rol) : "",
+  //   };
 
-    setDataUpdate(preparedData);
-    setModal(true);
-  }
+  //   setDataUpdate(preparedData);
+  //   setModal(true);
+  // }
 
   const handleFilterChange = () => {
     // Volvemos a la primera página al cambiar filtros
@@ -488,7 +488,7 @@ export default function Page() {
                       headers={headers}
                       data={filteredData}
                       onDelete={onDelete}
-                      onUpdate={onUpdate}
+                      //onUpdate={onUpdate}
                       onShow={handleShow}
                       tableBorderClassName="border-[#f3f4f6] dark:border-[#374151]"
                     />
@@ -543,26 +543,23 @@ export default function Page() {
         onUpdateSuccess={handleUpdateSuccess}
       />
 
-      {/* NUEVO POP-UP DE PRIVACIDAD */}
+      {/* NUEVO POP-UP DE PRIVACIDAD
       {showPrivacyModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
           <Card className="w-full max-w-md p-6 shadow-2xl border-t-4 border-t-amber-500 bg-white dark:bg-gray-900">
             <div className="flex flex-col items-center text-center">
               <div className="mb-4 rounded-full bg-amber-100 dark:bg-amber-900/30 p-3">
-                {/* Usamos el icono de Alerta o Escudo de Lucide */}
+                // Usamos el icono de Alerta o Escudo de Lucide
                 <ShieldAlert className="h-8 w-8 text-amber-600" />
               </div>
               <CardTitle className="text-xl font-bold text-gray-900 dark:text-white">
                 Privacidad de Datos
               </CardTitle>
               <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-                Incluso con permisos de <strong>Administrador</strong>, las
-                políticas de seguridad impiden modificar datos personales de
-                otros empleados.
+                Incluso con permisos de <strong>Administrador</strong>, las políticas de seguridad impiden modificar datos personales de otros empleados.
               </p>
               <p className="mt-2 text-xs text-gray-500 italic">
-                Cada usuario es responsable de actualizar su propia información
-                desde su cuenta.
+                Cada usuario es responsable de actualizar su propia información desde su cuenta.
               </p>
               <Button
                 className="mt-6 w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold transition-all"
@@ -574,6 +571,8 @@ export default function Page() {
           </Card>
         </div>
       )}
+      */}
+
     </div>
   );
 }
