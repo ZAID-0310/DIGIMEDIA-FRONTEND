@@ -55,6 +55,8 @@ export default function Page() {
         },
       );
 
+
+      const result = response.data;
       let dataArray = response.data.data || [];
 
       const term = (query || "").trim().toLowerCase();
@@ -88,7 +90,7 @@ export default function Page() {
       setFilteredData(dataArray);
 
       const perPageApi = Number(result.per_page) || 15;
-      const totalApi = Number(result.total) ?? dataArray.length;
+      const totalApi = Number.isFinite(Number(result.total)) ? Number(result.total): dataArray.length;
       const totalPaginas =
         Number(result.last_page) || Math.max(1, Math.ceil(totalApi / perPageApi));
 
