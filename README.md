@@ -46,3 +46,12 @@ npm run optimize:images
 ```
 
 Output will be written to `public/optimized_images/` preserving folders. The script is safe (read-only for original images) — after review you can reference the optimized files from your markup or add `picture`/`srcset` entries.
+
+
+# Inicializar
+
+1. Ejecutar 'npm install' en la consola para que se cree la carpeta node_modules
+
+2. Crear archivo .env y rellenarlo con la plantilla. Sacarlo de la documentación de techno 2 en 'Variables de entorno', en 4. Digimedia frontend, copiar la versión local. Los de staging y producción están ya puestos en sus respectivas ramas
+
+3. Ejecutar 'npm run dev' y entrar a [localhost:3000 ](http://localhost:3000/)
