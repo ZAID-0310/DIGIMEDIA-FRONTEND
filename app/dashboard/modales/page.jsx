@@ -19,12 +19,123 @@ import {
   RefreshCw,
   Contact,
   Plus,
+  User,
+  Mail,
+  Package,
 } from "lucide-react";
 import auth_service from "../users/services/auth.service";
 import Link from "next/link";
 import CrearModal from "./components/CrearModal";
 
 const API_BASE_URL = `${url}/api/modales`;
+
+function ModalCard({
+  modal,
+  onView,
+  onToggleEstado,
+  onDelete,
+  canDelete,
+}) {
+  return (
+    <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-4 flex flex-col justify-between min-w-0">
+      <div>
+        <div className="flex justify-between items-start gap-2 mb-1.5">
+  <div className="min-w-0">
+    <p className="text-xs text-gray-500 dark:text-gray-400">
+      ID: #{modal.id_modalservicio}
+    </p>
+    <div className="mt-1 flex items-center gap-2 min-w-0">
+      <User size={15} className="text-gray-400 shrink-0" />
+      <h3
+        className="font-semibold text-gray-900 dark:text-white truncate"
+        title={modal.nombre}
+      >
+        {modal.nombre}
+      </h3>
+    </div>
+  </div>
+          <span
+            className={`px-2 py-1 rounded-full text-xs font-medium shrink-0 ${
+              modal.estado
+                ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+            }`}
+          >
+            {modal.estado ? "Activo" : "Inactivo"}
+          </span>
+        </div>
+
+        <div className="space-y-2 text-sm">
+          <div className="flex items-center gap-2 min-w-0">
+            <Mail size={14} className="text-gray-400 shrink-0" />
+            <span className="text-gray-700 dark:text-gray-300 truncate">
+              {modal.correo}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 min-w-0">
+            <Package size={14} className="text-gray-400 shrink-0" />
+            <span className="text-gray-700 dark:text-gray-300 truncate">
+              {modal.servicio?.nombre || "Sin servicio"}
+            </span>
+          </div>
+
+          <div className="text-xs text-gray-500 dark:text-gray-400 truncate">
+            <span className="font-medium">Subservicio:</span>{" "}
+            {modal.subservicio?.nombre || "—"}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-gray-200 dark:border-gray-800">
+        <button
+          type="button"
+          onClick={() => onView(modal.id_modalservicio)}
+          title="Visualizar"
+          className="p-2 bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-100 disabled:opacity-60 disabled:cursor-not-allowed dark:bg-amber-900/20 dark:text-amber-400"
+        >
+          <Eye size={18} />
+        </button>
+
+        <Link
+          href={`/dashboard/modales/mails?id_modal=${modal.id_modalservicio}`}
+          title="Emails y WhatsApp"
+          className="p-2 bg-cyan-50 text-cyan-600 rounded-lg hover:bg-cyan-100 dark:bg-cyan-900/20 dark:text-cyan-400"
+        >
+          <Contact size={18} />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() =>
+            onToggleEstado(modal.id_modalservicio, modal.estado ? 0 : 1)
+          }
+          title={`Cambiar a ${modal.estado ? "Inactivo" : "Activo"}`}
+          className={`p-2 rounded-lg ${
+            modal.estado
+              ? "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400"
+              : "bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400"
+          }`}
+        >
+          <ToggleLeft size={18} />
+        </button>
+
+        {canDelete && (
+          <button
+            type="button"
+            onClick={() => onDelete(modal.id_modalservicio)}
+            title="Eliminar"
+            className="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
 
 export default function Page() {
   const searchParams = useSearchParams();
@@ -366,68 +477,81 @@ export default function Page() {
         />
       )}
       <div className="bg-white rounded-xl shadow-sm p-6 mb-6 dark:bg-gray-800 dark:text-white">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 mb-6">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-white whitespace-nowrap shrink-0">
             Gestión de Modales
           </h1>
 
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-            <div className="relative flex-grow">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Buscar por nombre, correo, servicio o ID..."
-                className="pl-10 pr-4 py-2 w-full rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+          <div className="flex flex-col xl:flex-row xl:items-center gap-3 w-full xl:w-auto min-w-0">
+            {/* Fila 1 en móvil/tablet: Buscador + Filtro */}
+            <div className="flex flex-col sm:flex-row xl:items-center gap-3 flex-1 min-w-0">
+              <div className="relative flex-1 xl:w-64 xl:flex-none min-w-0">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Buscar por nombre, correo, servicio o ID..."
+                  className="pl-10 pr-4 py-2 w-full rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] focus:border-transparent dark:bg-gray-700 dark:border-gray-600 dark:text-white text-sm"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+
+              <select
+                value={estadoFilter}
+                onChange={(e) => setEstadoFilter(e.target.value)}
+                className="px-3.5 py-2 w-full sm:w-40 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] dark:bg-gray-700 dark:border-gray-600 dark:text-white text-sm shrink-0"
+              >
+                <option value="todos">Todos</option>
+                <option value="activo">Activos</option>
+                <option value="inactivo">Inactivos</option>
+              </select>
             </div>
 
-            <select
-              value={estadoFilter}
-              onChange={(e) => setEstadoFilter(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8c52ff] dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-            >
-              <option value="todos">Todos</option>
-              <option value="activo">Activos</option>
-              <option value="inactivo">Inactivos</option>
-            </select>
-
-            <div className="flex gap-2">
+            {/* Fila 2 en móvil/tablet (debajo del filtro), inline en escritorio */}
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 xl:pb-0 shrink-0">
               <button
+                type="button"
                 onClick={() => setShowCrear(true)}
-                className="flex items-center gap-2 px-3 py-2 bg-[#8c52ff] text-white rounded-lg hover:opacity-90 transition-opacity"
+                className="flex items-center gap-2 px-3.5 py-2 bg-[#8c52ff] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium whitespace-nowrap shrink-0"
                 title="Crear modal"
+                aria-label="Crear modal"
               >
-                <Plus size={18} />
+                <Plus size={18} className="shrink-0" />
                 <span className="hidden sm:inline">Crear modal</span>
               </button>
 
               <button
+                type="button"
                 onClick={exportToCSV}
-                className="flex items-center gap-2 px-3 py-2 bg-green-50 text-green-600 rounded-lg border border-green-100 hover:bg-green-100 transition-colors dark:bg-green-900/20 dark:text-green-400 dark:border-green-800 dark:hover:bg-green-900/30"
+                className="flex items-center gap-2 px-3.5 py-2 bg-green-50 text-green-600 rounded-lg border border-green-100 hover:bg-green-100 transition-colors dark:bg-green-900/20 dark:text-green-400 dark:border-green-800 dark:hover:bg-green-900/30 text-sm font-medium whitespace-nowrap shrink-0"
                 title="Exportar a CSV"
+                aria-label="Exportar a CSV"
               >
-                <Download size={18} />
+                <Download size={18} className="shrink-0" />
                 <span className="hidden sm:inline">Exportar</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => fetchModals(currentPage, searchTerm)}
                 disabled={isRefreshing}
-                className={`flex items-center gap-2 px-3 py-2 bg-blue-50 text-blue-600 rounded-lg border border-blue-100 hover:bg-blue-100 transition-colors dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800 dark:hover:bg-blue-900/30 ${isRefreshing ? "opacity-70 cursor-not-allowed" : ""}`}
+                className={`flex items-center gap-2 px-3.5 py-2 bg-blue-50 text-blue-600 rounded-lg border border-blue-100 hover:bg-blue-100 transition-colors dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800 dark:hover:bg-blue-900/30 text-sm font-medium whitespace-nowrap shrink-0 ${
+                  isRefreshing ? "opacity-70 cursor-not-allowed" : ""
+                }`}
                 title="Actualizar datos"
+                aria-label="Actualizar datos"
               >
                 {isRefreshing ? (
-                  <Loader2 size={18} className="animate-spin" />
+                  <Loader2 size={18} className="animate-spin shrink-0" />
                 ) : (
-                  <RefreshCw size={18} />
+                  <RefreshCw size={18} className="shrink-0" />
                 )}
                 <span className="hidden sm:inline">Actualizar</span>
               </button>
             </div>
-          </div>
         </div>
+
+</div>
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-16">
@@ -436,7 +560,7 @@ export default function Page() {
           </div>
         ) : (
           <>
-            <div className="hidden md:block overflow-x-auto rounded-lg border border-gray-100 dark:border-gray-700">
+            <div className="hidden xl:block overflow-x-auto rounded-lg border border-gray-100 dark:border-gray-700">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-[#8c52ff]">
                   <tr>
@@ -607,106 +731,28 @@ export default function Page() {
             </div>
 
             {/* CARDS MOBILE */}
-            <div className="md:hidden space-y-4">
-              {filteredData.map((modal) => (
-                <div
-                  key={modal.id_modalservicio}
-                  className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-4"
-                >
-                  <div className="flex justify-between items-start mb-3">
-                    <div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white">
-                        {modal.nombre}
-                      </h3>
-
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
-                        ID: #{modal.id_modalservicio}
-                      </p>
-                    </div>
-
-                    <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        modal.estado
-                          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                          : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                      }`}
-                    >
-                      {modal.estado ? "Activo" : "Inactivo"}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2 text-sm">
-                    <div>
-                      <span className="font-medium text-gray-500 dark:text-gray-400">Correo:</span>
-                      <p className="break-all text-gray-700 dark:text-gray-300">
-                        {modal.correo}
-                      </p>
-                    </div>
-
-                    <div>
-                      <span className="font-medium text-gray-500 dark:text-gray-400">
-                        Servicio:
-                      </span>
-                      <p className="text-gray-700 dark:text-gray-300">
-                        {modal.servicio?.nombre || "Sin servicio"}
-                      </p>
-                    </div>
-
-                    <div>
-                      <span className="font-medium text-gray-500 dark:text-gray-400">
-                        Subservicio:
-                      </span>
-                      <p className="text-gray-700 dark:text-gray-300">
-                        {modal.subservicio?.nombre || "—"}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Acciones */}
-                  <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-gray-200 dark:border-gray-800">
-                    <button
-                      onClick={() => visualizar(modal.id_modalservicio)}
-                      className="p-2 bg-amber-50 text-amber-600 rounded-lg dark:bg-amber-900/20 dark:text-amber-400"
-                    >
-                      <Eye size={18} />
-                    </button>
-
-                    <Link
-                      href={`/dashboard/modales/mails?id_modal=${modal.id_modalservicio}`}
-                      className="p-2 bg-cyan-50 text-cyan-600 rounded-lg dark:bg-cyan-900/20 dark:text-cyan-400"
-                    >
-                      <Contact size={18} />
-                    </Link>
-
-                    <button
-                      onClick={() =>
-                        confirmarCambiarEstado(
-                          modal.id_modalservicio,
-                          modal.estado ? 0 : 1,
-                        )
-                      }
-                      className={`p-2 rounded-lg ${
-                        modal.estado
-                          ? "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400"
-                          : "bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400"
-                      }`}
-                    >
-                      <ToggleLeft size={18} />
-                    </button>
-
-                    {auth_service.hasRole("administrador") && (
-                      <button
-                        onClick={() =>
-                          confirmarEliminacion(modal.id_modalservicio)
-                        }
-                        className="p-2 bg-red-50 text-red-600 rounded-lg dark:bg-red-900/20 dark:text-red-400"
-                      >
-                        <Trash2 size={18} />
-                      </button>
-                    )}
-                  </div>
+            <div className="xl:hidden">
+              {filteredData.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {filteredData.map((modal) => (
+                    <ModalCard
+                      key={modal.id_modalservicio}
+                      modal={modal}
+                      onView={visualizar}
+                      onToggleEstado={confirmarCambiarEstado}
+                      onDelete={confirmarEliminacion}
+                      canDelete={auth_service.hasRole("administrador")}
+                    />
+                  ))}
                 </div>
-              ))}
+              ) : (
+                <div className="flex flex-col items-center py-14 text-center">
+                  <Filter className="h-12 w-12 text-gray-300 dark:text-gray-600 mb-3" />
+                  <p className="text-gray-500 dark:text-gray-400 font-medium">
+                    No hay datos disponibles
+                  </p>
+                </div>
+              )}
             </div>
 
             <Pagination1
