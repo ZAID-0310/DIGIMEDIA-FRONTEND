@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Pagination1 from "../components/Pagination1";
 import { useRouter, useSearchParams } from "next/navigation";
 import { setCookie, getCookie, deleteCookie } from "cookies-next";
@@ -35,7 +35,10 @@ function ModalCard({
   onToggleEstado,
   onDelete,
   canDelete,
+  viewingId,
 }) {
+  const isViewing = viewingId === modal.id_modalservicio;
+
   return (
     <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-4 flex flex-col justify-between min-w-0">
       <div>
@@ -90,11 +93,16 @@ function ModalCard({
       <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-gray-200 dark:border-gray-800">
         <button
           type="button"
+          disabled={viewingId !== null}
           onClick={() => onView(modal.id_modalservicio)}
           title="Visualizar"
           className="p-2 bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-100 disabled:opacity-60 disabled:cursor-not-allowed dark:bg-amber-900/20 dark:text-amber-400"
         >
+         {isViewing ? (
+          <Loader2 size={18} className="animate-spin" />
+        ) : (
           <Eye size={18} />
+        )}
         </button>
 
         <Link
@@ -151,6 +159,69 @@ export default function Page() {
   const router = useRouter();
   const [perPage, setPerPage] = useState(15);
   const [totalItems, setTotalItems] = useState(0);
+  const [viewingId, setViewingId] = useState(null);
+
+
+  const viewingRef = useRef(false);
+
+  async function visualizar(id) {
+    if (viewingRef.current || viewingId !== null) return;
+    
+    viewingRef.current = true;
+    setViewingId(id);
+
+    try {
+      const response = await axios.get(`${API_BASE_URL}/${id}`, {
+        headers: {
+          Authorization: `Bearer ${getCookie("token")}`,
+        },
+      });
+
+      if (response.status === 200 && response.data?.data) {
+        setCookie("modal", JSON.stringify(response.data.data), {
+          maxAge: 30 * 24 * 60 * 60,
+          path: "/",
+        });
+        router.replace("/dashboard/modales/view"); 
+      }
+    } catch (error) {
+      if (error.response) {
+        if (error.response.status === 404) {
+          Swal.fire({
+            title: "No Encontrado",
+            text: "El modal no existe en la base de datos.",
+            icon: "warning",
+            confirmButtonText: "OK",
+          });
+        } else if (error.response.status === 401) {
+          Swal.fire({
+            title: "Sesión Expirada",
+            text: "Por favor, inicia sesión nuevamente.",
+            icon: "warning",
+            confirmButtonText: "OK",
+          });
+          deleteCookie("modal");
+          router.push("/login");
+        } else {
+          Swal.fire({
+            title: "Error",
+            text: "Ocurrió un error al obtener los datos.",
+            icon: "error",
+            confirmButtonText: "OK",
+          });
+        }
+      } else {
+        Swal.fire({
+          title: "Error de conexión",
+          text: "No se pudo conectar con el servidor.",
+          icon: "error",
+          confirmButtonText: "OK",
+        });
+      }
+    } finally {
+      setViewingId(null);
+    }
+  }
 
   async function fetchModals(pageTarget = 1, query = "") {
     setIsRefreshing(true);
@@ -359,57 +430,6 @@ export default function Page() {
     }
   }
 
-  async function visualizar(id) {
-    try {
-      const response = await axios.get(`${API_BASE_URL}/${id}`, {
-        headers: {
-          Authorization: `Bearer ${getCookie("token")}`,
-        },
-      });
-      if (response.status === 200 && response.data) {
-        setCookie("modal", JSON.stringify(response.data.data), {
-          maxAge: 30 * 24 * 60 * 60,
-          path: "/",
-        });
-        router.push(`./view/`);
-      }
-    } catch (error) {
-      if (error.response) {
-        if (error.response.status === 404) {
-          Swal.fire({
-            title: "No Encontrado",
-            text: "El modal no existe en la base de datos.",
-            icon: "warning",
-            confirmButtonText: "OK",
-          });
-        } else if (error.response.status === 401) {
-          Swal.fire({
-            title: "Sesión Expirada",
-            text: "Por favor, inicia sesión nuevamente.",
-            icon: "warning",
-            confirmButtonText: "OK",
-          });
-          deleteCookie("modal");
-          router.push("/login");
-        } else {
-          Swal.fire({
-            title: "Error",
-            text: "Ocurrió un error al obtener los datos.",
-            icon: "error",
-            confirmButtonText: "OK",
-          });
-        }
-      } else {
-        Swal.fire({
-          title: "Error de conexión",
-          text: "No se pudo conectar con el servidor.",
-          icon: "error",
-          confirmButtonText: "OK",
-        });
-      }
-    }
-  }
-
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
       if(searchTerm.trim() !== "" && currentPage !== 1){
@@ -610,8 +630,11 @@ export default function Page() {
                 </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {filteredData.length > 0 ? (
-                    filteredData.map((modal, index) => (
-                      <tr
+                    filteredData.map((modal, index) => {
+                      const isViewing = viewingId === modal.id_modalservicio;
+
+                      return (
+                        <tr
                         key={`${modal.id_modalservicio}-Row`}
                         className={`${
                           index % 2 === 0
@@ -651,11 +674,17 @@ export default function Page() {
                         <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
                           <div className="flex justify-center gap-2">
                             <button
+                              type="button"
+                              disabled={viewingId !== null}
                               onClick={() => visualizar(modal.id_modalservicio)}
                               title="Visualizar"
-                              className="p-1.5 bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-100 transition-colors dark:bg-amber-950/40 dark:text-amber-400 dark:hover:bg-amber-900/60"
+                              className="p-1.5 bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-100 transition-colors disabled:opacity-60 disabled:cursor-not-allowed dark:bg-amber-950/40 dark:text-amber-400 dark:hover:bg-amber-900/60"
                             >
-                              <Eye size={18} />
+                              {isViewing ? (
+                                <Loader2 size={18} className="animate-spin" />
+                              ) : (
+                                <Eye size={18} />
+                              )}
                             </button>
 
                             <button
@@ -700,8 +729,11 @@ export default function Page() {
                           </div>
                         </td>
                       </tr>
-                    ))
-                  ) : (
+                    );
+                    
+                    })
+                    
+                     )   : (
                     <tr>
                       <td colSpan="7" className="px-6 py-16 text-center">
                         <div className="flex flex-col items-center">
@@ -742,6 +774,7 @@ export default function Page() {
                       onToggleEstado={confirmarCambiarEstado}
                       onDelete={confirmarEliminacion}
                       canDelete={auth_service.hasRole("administrador")}
+                      viewingId={viewingId}
                     />
                   ))}
                 </div>
