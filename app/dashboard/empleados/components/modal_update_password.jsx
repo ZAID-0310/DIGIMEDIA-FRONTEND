@@ -75,6 +75,11 @@ export default function ModalUpdatePassword({ isVisible, onClose }) {
             setError({ status: true, message: "La nueva contraseña debe tener al menos 4 caracteres." });
             return;
         }
+
+        if(newPassword == currentPassword){
+            setError({ status: true, message: "La nueva contraseña no puede ser la misma que la actual." });
+            return;
+        }
     
         if (newPassword !== confirmPassword) {
             setError({ status: true, message: "Las contraseñas no coinciden." });
