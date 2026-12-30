@@ -273,7 +273,7 @@ export default function Page() {
   return (
     <div className="container mx-auto py-6 px-4 max-w-5xl">
       <Card className="overflow-hidden border-none shadow-md dark:bg-gray-800/95 dark:border dark:border-gray-700">
-        <div className="bg-[#8c52ff] p-4 text-white">
+        <div className="bg-[#8c52ff] hover:bg-[#7a45eb] p-4 text-white">
           <div className="flex justify-between items-center">
             {empleadoId && (
               <h1 className="text-xl md:text-2xl font-bold">

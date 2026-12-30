@@ -75,6 +75,11 @@ export default function ModalUpdatePassword({ isVisible, onClose }) {
             setError({ status: true, message: "La nueva contraseña debe tener al menos 4 caracteres." });
             return;
         }
+
+        if(newPassword == currentPassword){
+            setError({ status: true, message: "La nueva contraseña no puede ser la misma que la actual." });
+            return;
+        }
     
         if (newPassword !== confirmPassword) {
             setError({ status: true, message: "Las contraseñas no coinciden." });
@@ -99,7 +104,8 @@ export default function ModalUpdatePassword({ isVisible, onClose }) {
                     if (errorData && errorData.message) {
                         errorMessage = errorData.message;
                     }
-                } catch (jsonError) {                }
+                } catch (jsonError) {
+                }
                 
                 setError({ 
                     status: true, 
@@ -257,7 +263,7 @@ export default function ModalUpdatePassword({ isVisible, onClose }) {
                     <div className="flex justify-end gap-3 mt-6">
                         <button
                             onClick={onClose}
-                            className="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg font-medium transition-colors"
+                            className="bg-red-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg font-medium transition-colors"
                             disabled={loading}
                         >
                             Cancelar
@@ -265,8 +271,8 @@ export default function ModalUpdatePassword({ isVisible, onClose }) {
                         <button
                             onClick={handleSubmit}
                             disabled={loading}
-                            className={`bg-blue-500 text-white py-2 px-4 rounded-lg font-medium transition-colors ${
-                                loading ? "opacity-70 cursor-not-allowed" : "hover:bg-blue-600"
+                            className={`bg-[#8c52ff] text-white py-2 px-4 rounded-lg font-medium transition-colors ${
+                                loading ? "opacity-70 cursor-not-allowed" : "hover:bg-[#7a45eb]"
                             }`}
                         >
                             {loading ? "Procesando..." : "Cambiar"}
