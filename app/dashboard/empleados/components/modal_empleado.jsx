@@ -606,7 +606,14 @@ export default function modal_empleado({
 
           <div className="flex justify-center gap-4 mt-6">
             <button
-              className="bg-blue-500 text-white py-3 px-6 rounded-lg font-bold hover:bg-blue-600 transition-colors"
+                className="bg-red-500 text-white py-3 px-6 rounded-lg font-bold hover:bg-red-600 transition-colors"
+                onClick={handleClose}
+                disabled={isLoading}
+            >
+              Cancelar
+            </button>
+            <button
+              className="bg-[#8c52ff] hover:bg-[#7a45eb] text-white py-3 px-6 rounded-lg font-bold transition-colors"
               type="button"
               onClick={guardarEmpleado}
               disabled={!button || isLoading}
@@ -636,13 +643,6 @@ export default function modal_empleado({
               ) : (
                 "Aceptar"
               )}
-            </button>
-            <button
-              className="bg-red-500 text-white py-3 px-6 rounded-lg font-bold hover:bg-red-600 transition-colors"
-              onClick={handleClose}
-              disabled={isLoading}
-            >
-              Cancelar
             </button>
           </div>
         </form>
