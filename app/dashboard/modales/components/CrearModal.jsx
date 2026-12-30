@@ -103,7 +103,7 @@ export default function CrearModal({ onClose, onCreated }) {
           options={{ appearance: "interaction-only" }}
         />
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="rounded-lg border px-4 py-2 dark:border-gray-600">
+          <button type="button" onClick={onClose} className="rounded-lg border px-4 py-2 dark:border-gray-600 text-white bg-red-500 hover:bg-red-600">
             Cancelar
           </button>
           <button type="submit" disabled={sending} className="rounded-lg bg-[#8c52ff] px-4 py-2 text-white disabled:opacity-60">

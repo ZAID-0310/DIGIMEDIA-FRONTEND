@@ -248,7 +248,7 @@ export default function ModalPermisos({ isVisible, onClose, onRefresh, data }) {
                         <button
                             type="button"
                             onClick={handleClose}
-                            className="px-6 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold transition"
+                            className="px-6 py-3 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold transition"
                         >
                             Cancelar
                         </button>
