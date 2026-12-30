@@ -174,7 +174,7 @@ export default function Page() {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#f43f5e",
-      cancelButtonColor: "#64748b",
+      cancelButtonColor: "rgb(140, 82, 255)",
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
       buttonsStyling: true,
