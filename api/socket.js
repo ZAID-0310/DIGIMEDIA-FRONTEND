@@ -53,7 +53,7 @@ export const useWhatsAppSocket = (token) => {
     });
 
     refreshStatus(); /// Obtiene el estado inmediatamente al conectar
-    const statusInterval = setInterval(refreshStatus, 2000); /// Sondea periódicamente por si el socket no entrega el QR
+    const statusInterval = setInterval(refreshStatus, 5000); /// Sondea periódicamente por si el socket no entrega el QR
 
     return () => { /// Limpia el sondeo y desconecta el socket al salir
       cancelled = true;

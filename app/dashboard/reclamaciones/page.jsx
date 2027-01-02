@@ -147,7 +147,7 @@ export default function Page() {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
-      cancelButtonColor: "#8c52ff",
+      cancelButtonColor: "rgb(140 82 255)",
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
     }).then((result) => {
@@ -164,7 +164,7 @@ export default function Page() {
       icon: "info",
       showCancelButton: true,
       confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
+      cancelButtonColor: "rgb(140 82 255)",
       confirmButtonText: "Sí, cambiar",
       cancelButtonText: "Cancelar",
     }).then((result) => {
