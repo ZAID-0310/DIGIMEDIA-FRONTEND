@@ -95,14 +95,17 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-telegraf),sans-serif;font-weight:700}
 export default function RootLayout({ children }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <head>
-        <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
-        
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <head>
+      <style dangerouslySetInnerHTML={{__html: criticalCSS}}/>
 
-        <script
+      <link rel="dns-prefetch" href="https://www.googletagmanager.com"/>
+      <link rel="dns-prefetch" href="https://www.google-analytics.com"/>
+      <link rel="dns-prefetch" href="https://res.cloudinary.com"/>
+
+      <meta name="ahrefs-site-verification" content="e8762393d5a1c6d305114a6db59c517f5910cdedeed96f3a834fc3b9512fe138"/>
+      <script src="https://analytics.ahrefs.com/analytics.js" data-key="c6E9Rpb/SmZqgr50uuf/3A" async></script>
+
+      <script
           id="theme-init"
           dangerouslySetInnerHTML={{
             __html: `
@@ -117,10 +120,10 @@ export default function RootLayout({ children }) {
               } catch (_) {}
             `,
           }}
-        />
+      />
 
-        <Script id="gtm-script" strategy="afterInteractive">
-          {`
+      <Script id="gtm-script" strategy="afterInteractive">
+        {`
             (function(w,d,s,l,i){
               w[l]=w[l]||[];
               function loadGTM(){
@@ -145,9 +148,9 @@ export default function RootLayout({ children }) {
               }
             })(window,document,'script','dataLayer','GTM-MR2MC9SB');
           `}
-        </Script>
-      </head>
-      <body
+      </Script>
+    </head>
+    <body
         className={`${montserrat.variable} ${telegraf.variable} ${doppioOne.variable} ${plusJakartaSans.variable} ${hankenGrotesk.variable} antialiased`}
       >
    <AuthProvider>
