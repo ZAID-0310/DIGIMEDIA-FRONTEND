@@ -264,10 +264,11 @@ export default function MetricsPage() {
           <select value={year} onChange={e => setYear(Number(e.target.value))} className={SELECT_CLS}>
             {[2023, 2024, 2025, 2026].map(y => <option key={y} value={y}>{y}</option>)}
           </select>
+          {/* /// Ancho fijo para evitar que el estado "Actualizando..." mueva los filtros. */}
           <button
             onClick={fetchMetrics}
             disabled={refreshing}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+            className="flex items-center justify-center gap-1.5 w-32 px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
           >
             <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
             {refreshing ? "Actualizando…" : "Actualizar"}
